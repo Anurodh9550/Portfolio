@@ -36,7 +36,6 @@ const slugs: Record<string, string> = {
   Render: "render",
   "Machine Learning": "scikitlearn",
   Pandas: "pandas",
-  NumPy: "numpy",
   "Scikit-Learn": "scikitlearn",
   LangChain: "langchain",
   RAG: "openai",
