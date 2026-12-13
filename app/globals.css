@@ -4,71 +4,82 @@
 
 @layer components {
   .field {
-    @apply w-full rounded-xl border border-white/10 bg-[#0F172A] px-3 py-2.5 text-sm text-[#F8FAFC] outline-none transition focus:border-[#3EC8FF];
+    width: 100%;
+    border-radius: 2px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    padding: 0.55rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--ink);
+    outline: none;
   }
-}
-
-html.light body,
-html.light .site-bg {
-  background: #f5f7fb !important;
-  color: #0b0f19;
-}
-
-html.light h1,
-html.light h2,
-html.light h3,
-html.light .text-white {
-  color: #0b0f19;
-}
-
-html.light .bg-primary,
-html.light .bg-\[\#3EC8FF\],
-html.light .bg-\[\#3EC8FF\] .text-white {
-  color: #ffffff !important;
-}
-
-html.light .text-\[\#F8FAFC\] {
-  color: #0f172a;
-}
-
-html.light .text-slate-200,
-html.light .text-slate-300,
-html.light .text-slate-400 {
-  color: #334155;
+  .field:focus {
+    border-color: var(--mark);
+  }
+  .panel {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 2px;
+  }
+  .kicker {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mark);
+  }
 }
 
 @layer base {
   :root,
-  .dark {
-    --background: 216 47% 4%;
-    --foreground: 200 40% 96%;
-    --card: 216 40% 8%;
-    --primary: 193 100% 62%;
-    --primary-foreground: 216 47% 6%;
-    --accent: 222 100% 58%;
-    --accent-foreground: 200 40% 96%;
-    --highlight: 193 100% 62%;
-    --muted: 216 30% 12%;
-    --muted-foreground: 210 20% 74%;
-    --border: 214 28% 16%;
-    --ring: 193 100% 62%;
-    --grid: rgba(255, 255, 255, 0.05);
+  .light {
+    --paper: #f4f0e6;
+    --ink: #1c1915;
+    --quiet: #5f584e;
+    --faint: #8a8175;
+    --line: #e3dcd0;
+    --surface: #fbf9f4;
+    --chip: #efeae1;
+    --mark: #1e3a4b;
+    --mark-ink: #f7f4ee;
+    --background: 40 33% 93%;
+    --foreground: 30 10% 10%;
+    --card-hsl: 40 33% 97%;
+    --primary: 200 43% 21%;
+    --primary-foreground: 40 33% 96%;
+    --accent: 200 43% 21%;
+    --accent-foreground: 40 33% 96%;
+    --highlight: 36 32% 55%;
+    --muted: 36 12% 92%;
+    --muted-foreground: 30 8% 34%;
+    --border: 36 22% 85%;
+    --ring: 200 43% 21%;
+    --grid: rgba(28, 25, 21, 0.05);
   }
 
-  .light {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --primary: 217 91% 50%;
-    --primary-foreground: 0 0% 100%;
-    --accent: 258 90% 56%;
-    --accent-foreground: 0 0% 100%;
-    --highlight: 188 94% 35%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 40%;
-    --border: 214 32% 91%;
-    --ring: 217 91% 50%;
-    --grid: rgba(15, 23, 42, 0.06);
+  .dark {
+    --paper: #161411;
+    --ink: #f3efe6;
+    --quiet: #c4bbae;
+    --faint: #9c9286;
+    --line: #3a342c;
+    --surface: #211e1a;
+    --chip: #2a261f;
+    --mark: #d6c4a3;
+    --mark-ink: #1c1915;
+    --background: 30 10% 8%;
+    --foreground: 40 33% 93%;
+    --card-hsl: 30 8% 12%;
+    --primary: 36 32% 74%;
+    --primary-foreground: 30 10% 10%;
+    --accent: 36 32% 74%;
+    --accent-foreground: 30 10% 10%;
+    --highlight: 36 32% 74%;
+    --muted: 30 8% 14%;
+    --muted-foreground: 36 14% 74%;
+    --border: 30 8% 22%;
+    --ring: 36 32% 74%;
+    --grid: rgba(243, 239, 230, 0.05);
   }
 
   * {
@@ -81,8 +92,8 @@ html.light .text-slate-400 {
   }
 
   body {
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
+    background-color: var(--paper);
+    color: var(--ink);
     font-feature-settings: "rlig" 1, "calt" 1;
     overflow-x: hidden;
   }

@@ -15,21 +15,19 @@ export default function LoadingScreen() {
     <AnimatePresence>
       {show && (
         <motion.div
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-[#050910]"
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-[var(--paper)]"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4 }}
         >
           <div className="text-center">
             <motion.div
-              className="mx-auto mb-4 h-12 w-12 rounded-full border-2 border-[#3EC8FF] border-t-transparent"
+              className="mx-auto mb-4 h-10 w-10 rounded-full border-2 border-[var(--mark)] border-t-transparent"
               animate={{ rotate: 360 }}
               transition={{ repeat: Infinity, duration: 0.8, ease: "linear" }}
             />
-            <p className="font-display text-lg font-semibold tracking-wide text-[#F8FAFC]">
-              ANURODH KUMAR
-            </p>
-            <p className="mt-1 text-xs uppercase tracking-[0.2em] text-cyan-200">
+            <p className="font-display text-2xl text-[var(--ink)]">Anurodh Kumar</p>
+            <p className="kicker mt-2">
               Python Full Stack Developer
             </p>
           </div>

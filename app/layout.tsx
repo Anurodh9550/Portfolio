@@ -1,14 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import ScrollProgress from "@/components/scroll-progress";
-import GradientBg from "@/components/gradient-bg";
-import LoadingScreen from "@/components/loading-screen";
-import BackToTop from "@/components/back-to-top";
-import MouseGlow from "@/components/mouse-glow";
-import CommandPalette from "@/components/command-palette";
 import { siteConfig } from "@/lib/data";
 
 const sans = Inter({
@@ -17,15 +10,15 @@ const sans = Inter({
   display: "swap",
 });
 
-const display = Space_Grotesk({
+const display = Source_Serif_4({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
 });
 
-const title = "Anurodh Kumar | Python Developer, Full Stack Developer & AI Engineer";
+const title = "Anurodh Kumar | Python Full Stack Developer";
 const description =
-  "Anurodh Kumar is a Python developer, full stack engineer and AI consultant building scalable web applications, automation systems and intelligent digital products with Django, Next.js and cloud technologies.";
+  "Anurodh Kumar is a Python Full Stack Developer at Kalpna Traders, based in Delhi. He builds ERP, CRM and web platforms with Next.js, Django and PostgreSQL, including Old Car Bazar, GBET Online and an OTT platform.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -34,14 +27,11 @@ export const metadata: Metadata = {
   keywords: [
     "Anurodh Kumar",
     "Python Full Stack Developer",
-    "AI Agent Developer",
-    "AI Assistant Developer",
     "Django Developer",
     "Next.js Developer",
-    "Technology Consultant",
     "Django",
     "Next.js",
-    "AI Engineer",
+    "PostgreSQL",
   ],
   authors: [{ name: "Anurodh Kumar", url: siteConfig.url }],
   creator: "Anurodh Kumar",
@@ -68,7 +58,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050910",
+  themeColor: "#f4f0e6",
   width: "device-width",
   initialScale: 1,
 };
@@ -77,24 +67,18 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Anurodh Kumar",
-  jobTitle: [
-    "Python Developer",
-    "Full Stack Developer",
-    "AI Engineer",
-    "Technology Consultant",
-  ],
+  jobTitle: "Python Full Stack Developer",
+  worksFor: { "@type": "Organization", name: "Kalpna Traders" },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Delhi",
+    addressRegion: "Delhi",
+    addressCountry: "IN",
+  },
   url: siteConfig.url,
   email: siteConfig.email,
   sameAs: [siteConfig.social.github, siteConfig.social.linkedin],
-  knowsAbout: [
-    "Django",
-    "Next.js",
-    "PostgreSQL",
-    "AI Agents",
-    "LangChain",
-    "OpenAI",
-    "Cloud Deployment",
-  ],
+  knowsAbout: ["Python", "Django", "Django REST Framework", "Next.js", "React", "PostgreSQL", "ERP", "CRM"],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -105,15 +89,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          <GradientBg />
-          <MouseGlow />
-          <ScrollProgress />
-          <LoadingScreen />
-          <CommandPalette />
-          {children}
-          <BackToTop />
-        </ThemeProvider>
+        {children}
       </body>
     </html>
   );

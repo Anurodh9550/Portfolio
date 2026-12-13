@@ -1,14 +1,25 @@
 "use client";
 
 import { useState } from "react";
+import { useTheme } from "next-themes";
 
 const slugs: Record<string, string> = {
   Python: "python",
   JavaScript: "javascript",
   SQL: "postgresql",
+  C: "c",
   "C++": "cplusplus",
   HTML: "html5",
+  HTML5: "html5",
   CSS: "css",
+  CSS3: "css",
+  Flutter: "flutter",
+  pandas: "pandas",
+  NumPy: "numpy",
+  "scikit-learn": "scikitlearn",
+  "Google Maps": "googlemaps",
+  Mapbox: "mapbox",
+  "Firebase Realtime Database": "firebase",
   React: "react",
   "Next.js": "nextdotjs",
   "Tailwind CSS": "tailwindcss",
@@ -48,11 +59,12 @@ const lightOnDark = new Set(["nextdotjs", "github", "vercel", "flask", "express"
 export function TechLogo({ name, size = 18 }: { name: string; size?: number }) {
   const slug = slugs[name];
   const [failed, setFailed] = useState(false);
+  const { resolvedTheme } = useTheme();
 
   if (!slug || failed) {
     return (
       <span
-        className="inline-flex items-center justify-center rounded-md bg-white/10 font-semibold text-cyan-200"
+        className="inline-flex items-center justify-center bg-[var(--chip)] font-semibold text-[var(--mark)]"
         style={{ width: size, height: size, fontSize: size * 0.42 }}
       >
         {name.slice(0, 1)}
@@ -60,7 +72,7 @@ export function TechLogo({ name, size = 18 }: { name: string; size?: number }) {
     );
   }
 
-  const color = lightOnDark.has(slug) ? "/F5F0E8" : "";
+  const color = resolvedTheme === "dark" && lightOnDark.has(slug) ? "/e7e1d6" : "";
   return (
     <img
       src={`https://cdn.simpleicons.org/${slug}${color}`}

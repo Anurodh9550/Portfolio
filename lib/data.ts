@@ -3,29 +3,22 @@ import { Award, Cloud, Code2 } from "lucide-react";
 
 export const siteConfig = {
   name: "Anurodh Kumar",
-  titles: [
-    "Python Developer",
-    "Full Stack Developer",
-    "AI Engineer",
-    "Django Developer",
-    "Next.js Developer",
-  ],
-  headline:
-    "Building Intelligent Digital Products with Python, AI and Modern Web Technologies.",
-  tagline:
-    "Helping businesses transform ideas into scalable web applications, AI-powered solutions, automation systems and digital products.",
+  role: "Python Full Stack Developer",
+  titles: ["Python Full Stack Developer", "Django Developer", "Next.js Developer"],
+  headline: "I build ERP, CRM and web platforms with Next.js, Django and PostgreSQL.",
+  tagline: "Full Stack Developer at Kalpna Traders since March 2026. B.Tech CSE, 2025.",
   about:
-    "I am a B.Tech Computer Science graduate and software engineer focused on building scalable web applications, intelligent systems, business automation tools and AI-powered solutions using modern technologies.",
+    "I develop business applications and web platforms with Next.js, React, Tailwind CSS, Python, Django, Django REST Framework and PostgreSQL. That work covers ERP and CRM workflows, REST APIs, database integrations, a used-car marketplace, an education portal and an OTT application. I can build and connect the frontend, backend and database, then deploy the application.",
   career:
-    "Technology consultant and full stack developer helping teams ship reliable products — from Django backends and Next.js interfaces to AI assistants and cloud deployment.",
+    "I have been doing this full time at Kalpna Traders since March 2026, and I am open to full-time Python and full stack roles.",
   summary:
-    "Focused on building scalable web applications, intelligent systems, business automation tools and AI-powered solutions using modern technologies.",
-  location: "India",
+    "Python Full Stack Developer at Kalpna Traders. Next.js, Django, Django REST Framework and PostgreSQL. B.Tech CSE, Malwa Institute of Technology, CGPA 7.4.",
+  location: "Delhi, India",
   email: "anurodhkumar843320@gmail.com",
   phone: "+91 91358 95389",
   whatsapp: "https://wa.me/919135895389",
-  resume: "/resume.pdf",
-  url: "https://anurodhkumar.dev",
+  resume: "/resume",
+  url: "https://portfolio-nine-zeta-1edznsht9j.vercel.app",
   available: true,
   githubUsername: "Anurodh9550",
   social: {
@@ -37,34 +30,39 @@ export const siteConfig = {
 
 export const navItems = [
   { name: "About", href: "#about" },
-  { name: "Services", href: "#services" },
-  { name: "Stack", href: "#stack" },
+  { name: "Experience", href: "#experience" },
   { name: "Projects", href: "#projects" },
-  { name: "Process", href: "#process" },
+  { name: "Skills", href: "#stack" },
+  { name: "Education", href: "#education" },
   { name: "Contact", href: "#contact" },
 ];
 
 export const commandItems = [
   ...navItems,
-  { name: "Achievements", href: "#achievements" },
-  { name: "GitHub", href: "#github" },
-  { name: "Testimonials", href: "#testimonials" },
-  { name: "Certifications", href: "#certifications" },
+  { name: "Resume", href: "/resume" },
+  { name: "GitHub", href: "https://github.com/Anurodh9550" },
 ];
 
 export const heroStats = [
-  { value: "5+", label: "Years of Learning & Development" },
-  { value: "10+", label: "Projects Delivered" },
-  { value: "25+", label: "Technologies Mastered" },
+  { value: "2025", label: "B.Tech CSE graduate" },
+  { value: "2", label: "Internships" },
+  { value: "Live", label: "oldcarbazar.com" },
+];
+
+export const profileFacts = [
+  { label: "Current role", value: "Full Stack Developer, Kalpna Traders" },
+  { label: "Since", value: "March 2026 – Present" },
+  { label: "Education", value: "B.Tech CSE · CGPA 7.4 · 2025" },
+  { label: "Based in", value: "Delhi, India" },
 ];
 
 export const aboutTraits = [
-  "B.Tech Computer Science Graduate",
-  "Software Engineer",
-  "AI Enthusiast",
-  "Full Stack Developer",
-  "Problem Solver",
-  "Technology Consultant",
+  "ERP and CRM workflows",
+  "REST APIs",
+  "PostgreSQL",
+  "Next.js and React",
+  "Vercel and Render",
+  "Independent delivery",
 ];
 
 export const services = [
@@ -99,13 +97,18 @@ export const services = [
 ];
 
 export const techGroups = [
-  { title: "Languages", items: ["Python", "JavaScript", "SQL", "C++", "HTML", "CSS"] },
-  { title: "Frontend", items: ["React", "Next.js", "Tailwind CSS"] },
-  { title: "Backend", items: ["Django", "Django REST Framework", "Flask"] },
-  { title: "Database", items: ["PostgreSQL", "MySQL", "MongoDB", "Firebase"] },
-  { title: "Cloud", items: ["AWS", "Vercel", "Render"] },
-  { title: "AI", items: ["Machine Learning", "Pandas", "NumPy", "Scikit-Learn", "LangChain", "RAG", "AI Agents"] },
-  { title: "Tools", items: ["Git", "GitHub", "VS Code", "Cursor AI"] },
+  { title: "Programming", items: ["Python", "JavaScript", "SQL", "C", "C++"] },
+  { title: "Backend", items: ["Django", "Django REST Framework", "Flask", "REST APIs"] },
+  { title: "Frontend", items: ["Next.js", "React", "HTML5", "CSS3", "Tailwind CSS"] },
+  { title: "Database", items: ["PostgreSQL", "MySQL", "Firebase", "MongoDB"] },
+  { title: "Tools & Platforms", items: ["Git", "GitHub", "Vercel", "Render", "Cloudinary"] },
+  { title: "Core areas", items: ["API Integration", "Database Design", "ERP/CRM Workflows", "Basic ML"] },
+];
+
+export const exposure = [
+  { title: "IoT & Sensors", items: ["ESP32", "MQ135", "DHT11/DHT22", "GPS"] },
+  { title: "Mobile & Maps", items: ["Flutter", "Firebase Realtime Database", "Google Maps", "Mapbox"] },
+  { title: "Machine Learning", items: ["pandas", "NumPy", "scikit-learn", "Linear Regression"] },
 ];
 
 export const skillCharts = [
@@ -116,85 +119,109 @@ export const skillCharts = [
   { name: "Cloud Deployment", level: 78 },
 ];
 
-export type ProjectCategory = "All" | "Marketplace" | "IoT" | "Business" | "AI";
+export type ProjectCategory = "All" | "ERP" | "Marketplace" | "Education" | "OTT" | "Academic";
+
+export interface ProjectLink {
+  label: string;
+  href: string;
+}
 
 export interface Project {
   title: string;
   category: Exclude<ProjectCategory, "All">;
   summary: string;
+  ownership: string;
   problem: string;
   solution: string;
   results: string[];
   tags: string[];
-  href?: string;
-  github: string;
+  links: ProjectLink[];
 }
 
 export const projects: Project[] = [
   {
+    title: "SPARS ERP",
+    category: "ERP",
+    summary: "Company ERP for operations, CRM, people, billing and administration at Kalpna Traders.",
+    ownership: "Designed and developed independently as Full Stack Developer.",
+    problem: "Company operations needed one system instead of separate tracks for sales, people, billing and dealers.",
+    solution:
+      "Built SPARS ERP with CRM and lead workflows, employee and attendance management, GPS location tracking, billing, invoices, quotations, and modules for sales, dealers, service and supply chain.",
+    results: [
+      "CRM covers lead handling, follow-ups and sales activity",
+      "Attendance and GPS location sit with employee management",
+      "Billing covers invoices, quotations and financial records",
+    ],
+    tags: ["Next.js", "Django", "PostgreSQL", "REST APIs"],
+    links: [{ label: "GitHub", href: "https://github.com/Anurodh9550/sparselectric" }],
+  },
+  {
     title: "Old Car Bazar",
     category: "Marketplace",
-    summary: "Marketplace platform for used-car discovery, dealer profiles and buyer inquiries.",
-    problem:
-      "Buyers and dealers needed a single place to publish vehicles, verify users and capture loan interest without a scattered workflow.",
+    summary: "Used-car marketplace for discovery, dealer profiles and buyer inquiries.",
+    ownership: "Full stack product built at Kalpna Traders.",
+    problem: "Buyers and dealers needed a single place to publish vehicles and collect inquiries.",
     solution:
-      "A full marketplace with car listings, dealer profiles, OTP login, loan inquiries, location search, Cloudinary media and SEO-ready pages.",
-    results: [
-      "Dealers can publish and manage vehicle listings",
-      "OTP login keeps accounts verified",
-      "Loan inquiries and location search sit in the same product",
+      "Developed the Next.js interface and Django REST backend, connected them to PostgreSQL, and used Cloudinary for media.",
+    results: ["Live at oldcarbazar.com", "Listings, dealer profiles and buyer inquiries in one marketplace"],
+    tags: ["Next.js", "Django REST", "PostgreSQL", "Cloudinary"],
+    links: [
+      { label: "Live site", href: "https://oldcarbazar.com/" },
+      { label: "Frontend", href: "https://github.com/Anurodh9550/oldcarbazar" },
+      { label: "Backend", href: "https://github.com/Anurodh9550/backend_oldcarbazar" },
     ],
-    tags: ["Next.js", "Django REST", "PostgreSQL", "Cloudinary", "SEO"],
-    href: "https://oldcarbazar.com/",
-    github: "https://github.com/Anurodh9550",
   },
   {
-    title: "Smart Air Pollution Detection System",
-    category: "IoT",
-    summary: "IoT and machine learning system for live air-quality monitoring and AQI prediction.",
-    problem:
-      "Air quality changes quickly, and manual checks cannot show what a sensor network is seeing in real time.",
-    solution:
-      "ESP32 nodes with an MQ135 sensor and GPS feed Firebase, while machine learning models estimate AQI for monitoring.",
-    results: [
-      "Sensor readings stream into a live monitoring flow",
-      "Location stays attached to each reading",
-      "AQI prediction sits on top of the collected data",
+    title: "GBET Online",
+    category: "Education",
+    summary: "Education portal.",
+    ownership: "Full stack product built at Kalpna Traders.",
+    problem: "The education work needed its own portal, separate from the ERP and the marketplace.",
+    solution: "Developed GBET Online as an education portal, with a Next.js frontend and a Python backend.",
+    results: ["Frontend and backend repositories are public"],
+    tags: ["Next.js", "Python", "REST APIs"],
+    links: [
+      { label: "Frontend", href: "https://github.com/Anurodh9550/GBET_online" },
+      { label: "Backend", href: "https://github.com/Anurodh9550/GBET-online-Backend" },
     ],
-    tags: ["ESP32", "MQ135", "GPS", "Firebase", "Machine Learning", "Python"],
-    github: "https://github.com/Anurodh9550",
   },
   {
-    title: "SPARS Electric Digital Ecosystem",
-    category: "Business",
-    summary: "EV business platform for dealer acquisition, catalogs and lead generation.",
-    problem:
-      "An EV business needed dealer onboarding, product catalogs and inbound leads in one operating system.",
-    solution:
-      "A digital ecosystem covering dealer acquisition, catalog management and lead generation for the electric vehicle business.",
-    results: [
-      "Dealer onboarding is structured instead of ad hoc",
-      "Catalog and lead capture live in one product",
-      "Teams can follow acquisition from first interest to follow-up",
-    ],
-    tags: ["Next.js", "Django", "PostgreSQL", "Lead Generation"],
-    github: "https://github.com/Anurodh9550",
+    title: "OTT Platform",
+    category: "OTT",
+    summary: "Streaming application with a web client and a Django API.",
+    ownership: "Full stack product built at Kalpna Traders.",
+    problem: "Video browsing needs accounts, a catalog and an API, not only a player.",
+    solution: "Developed the platform with Next.js on the frontend and Django REST Framework with PostgreSQL on the backend.",
+    results: ["Code is public on GitHub"],
+    tags: ["Next.js", "Django REST", "PostgreSQL"],
+    links: [{ label: "GitHub", href: "https://github.com/Anurodh9550/OTT" }],
   },
   {
-    title: "AI Lead Management Assistant",
-    category: "AI",
-    summary: "AI workflow for lead intelligence, reporting and an analytics dashboard.",
-    problem:
-      "Leads, follow-ups and reports were split across manual updates, so teams lost context.",
+    title: "Smart Air Pollution Monitoring System",
+    category: "Academic",
+    summary: "Major project. IoT monitoring with an AQI estimate and a Flutter app.",
+    ownership: "College major project.",
+    problem: "Air-quality readings and location had to be collected, stored and shown in one flow.",
     solution:
-      "An assistant that organizes lead intelligence, automates reporting and surfaces activity on an analytics dashboard.",
+      "ESP32 nodes used MQ135 and DHT sensors with GPS. Firebase Realtime Database stored the readings. A Flask API ran the machine-learning AQI prediction, and a Flutter app showed the monitoring data.",
     results: [
-      "Lead context stays in one workflow",
-      "Reports are generated from the same data",
-      "The dashboard shows what needs attention next",
+      "Sensor and location data land in Firebase",
+      "Flask API serves the AQI prediction",
+      "Flutter app is the monitoring interface",
     ],
-    tags: ["Python", "AI Automation", "Analytics", "Next.js"],
-    github: "https://github.com/Anurodh9550",
+    tags: ["ESP32", "Firebase", "Flask", "Flutter"],
+    links: [],
+  },
+  {
+    title: "Smart Bus Tracking System",
+    category: "Academic",
+    summary: "Minor project. Bus location for students.",
+    ownership: "College minor project.",
+    problem: "Students needed a digital way to see where a college bus was and how it was moving.",
+    solution: "Built a project that tracks bus location and presents movement information in a digital interface.",
+    results: ["Students can see bus location and movement in a digital interface"],
+    tags: ["Location tracking"],
+    links: [],
   },
 ];
 
@@ -251,28 +278,47 @@ export const testimonials = [
 ];
 
 export const credentials = [
-  { kind: "Internship", title: "Python Django Intern", org: "Indvibe Infotech Pvt Ltd", period: "Jul 2024 – Aug 2024" },
-  { kind: "Internship", title: "C++ Intern", org: "Internsflow", period: "Jul 2023 – Aug 2023" },
-  { kind: "Certification", title: "Cloud Computing", org: "IIT Kharagpur", period: "Aug 2023 – Nov 2023" },
-  { kind: "Certification", title: "Data Processing & Business Analysis", org: "Anudeep Foundation × Axis Bank", period: "Mar 2023 – Apr 2023" },
-  { kind: "Course", title: "Full Stack Java Development", org: "Udemy" },
-  { kind: "Course", title: "Android Studio App Development", org: "Udemy", period: "Dec 2022 – Jan 2023" },
-  { kind: "Certification", title: "Introduction to Cloud", org: "AWS" },
-  { kind: "Workshop", title: "Data Structures & Algorithms", org: "Practice track" },
+  { kind: "Certification", title: "Data Processing & Business Analysis", org: "Anudeep Foundation (with Axis Bank)", period: "Sep 2025 – Dec 2025" },
+  { kind: "Certification", title: "Cloud Computing", org: "IIT Kharagpur", period: "Jan 2024 – Apr 2024" },
+  { kind: "Certification", title: "Full Stack Java Development", org: "Udemy", period: "Aug 2023 – Nov 2023" },
+  { kind: "Certification", title: "Android Studio App Development", org: "Udemy", period: "Mar 2023 – Apr 2023" },
+  { kind: "Certification", title: "Introduction to Cloud", org: "AWS", period: "Dec 2022 – Jan 2023" },
 ];
 
 export const experiences = [
   {
-    role: "Python Django Intern",
-    company: "Indvibe Infotech Pvt Ltd",
-    period: "Jul 2024 – Aug 2024",
-    highlights: ["Django Development", "REST API Development", "Database Management", "Backend Development"],
+    type: "job" as const,
+    role: "Full Stack Developer",
+    company: "Kalpna Traders",
+    period: "March 2026 – Present",
+    summary: "Independent full stack work on the company ERP and on customer-facing web platforms.",
+    highlights: [
+      "Independently designed and developed SPARS ERP for centralized company operations and business management.",
+      "Built CRM and lead management workflows for multiple business verticals, including lead handling, follow-ups and sales activities.",
+      "Developed employee management, attendance management and GPS-based location tracking.",
+      "Implemented billing and invoicing workflows, including company billing, invoice generation, quotations and financial records.",
+      "Worked on sales, dealer management, service, supply chain and other administration modules inside the ERP.",
+      "Developed Old Car Bazar (used-car marketplace), GBET Online (education portal) and an OTT platform.",
+      "Built responsive interfaces with Next.js, React and Tailwind CSS, and REST APIs with Python, Django and Django REST Framework.",
+      "Designed and integrated PostgreSQL databases, connected the frontend to those APIs, and deployed with Vercel and Render.",
+      "Integrated Cloudinary for media the applications needed.",
+    ],
   },
   {
+    type: "internship" as const,
+    role: "Django Intern",
+    company: "Indvibe Infotech Pvt. Ltd., Indore",
+    period: "July 2024 – August 2024",
+    summary: "Internship focused on Django and practical web application development.",
+    highlights: ["Worked on Django framework development and practical web application development."],
+  },
+  {
+    type: "internship" as const,
     role: "C++ Intern",
-    company: "Internsflow",
-    period: "Jul 2023 – Aug 2023",
-    highlights: ["C++ Programming", "Data Structures", "Problem Solving"],
+    company: "Internsflow, Indore",
+    period: "July 2023 – August 2023",
+    summary: "Internship focused on C++ fundamentals and problem-solving.",
+    highlights: ["Practiced C++ programming fundamentals and problem-solving."],
   },
 ];
 
@@ -287,12 +333,7 @@ export const techStack = [
   "Firebase",
 ];
 
-export const positions = [
-  "Python Developer",
-  "Full Stack Developer",
-  "AI Engineer",
-  "Technology Consultant",
-];
+export const positions = ["Python Developer", "Full Stack Developer", "Django Developer", "Next.js Developer"];
 
 export const heroTags = ["Python", "Django", "Next.js", "AI", "PostgreSQL"];
 
@@ -315,20 +356,34 @@ export interface Education {
   institute: string;
   location?: string;
   period: string;
-  score: string;
+  score?: string;
 }
 
 export const education: Education[] = [
   {
-    degree: "Bachelor of Technology — Computer Science Engineering",
+    degree: "B.Tech — Computer Science Engineering",
     institute: "Malwa Institute of Technology",
-    location: "Indore, M.P.",
-    period: "Aug 2021 — May 2025",
+    location: "Indore, Madhya Pradesh",
+    period: "2021 – 2025",
     score: "CGPA 7.4",
+  },
+  {
+    degree: "Higher Secondary (12th)",
+    institute: "L.C.S. College",
+    location: "Darbhanga, Bihar",
+    period: "2018 – 2020",
+    score: "74%",
+  },
+  {
+    degree: "Secondary (10th)",
+    institute: "S.L.N.S.U.M.S.",
+    location: "Charout, Bihar",
+    period: "2017 – 2018",
   },
 ];
 
 export const certificates: { title: string; issuer: string; period?: string; icon: LucideIcon }[] = [
-  { title: "Cloud Computing", issuer: "IIT Kharagpur", period: "2023", icon: Cloud },
-  { title: "Introduction to Cloud", issuer: "AWS", icon: Award },
+  { title: "Data Processing & Business Analysis", issuer: "Anudeep Foundation (with Axis Bank)", period: "Sep–Dec 2025", icon: Award },
+  { title: "Cloud Computing", issuer: "IIT Kharagpur", period: "Jan–Apr 2024", icon: Cloud },
+  { title: "Introduction to Cloud", issuer: "AWS", period: "Dec 2022–Jan 2023", icon: Cloud },
 ];

@@ -24,7 +24,7 @@ export default function BackToTop() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-[#3EC8FF] text-white shadow-lg shadow-blue-900/40 transition hover:bg-[#1d4ed8]"
+          className="fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center bg-[var(--mark)] text-[var(--mark-ink)] shadow-sm transition hover:opacity-90"
         >
           <ArrowUp className="h-5 w-5" />
         </motion.button>

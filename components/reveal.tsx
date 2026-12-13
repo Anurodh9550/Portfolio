@@ -15,10 +15,10 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 28 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -35,16 +35,10 @@ export function SectionHeading({
   subtitle?: string;
 }) {
   return (
-    <Reveal className="mb-10 max-w-2xl">
-      {eyebrow && (
-        <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-[#3EC8FF]">
-          {eyebrow}
-        </p>
-      )}
-      <h2 className="font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
-        {title}
-      </h2>
-      {subtitle && <p className="mt-3 text-slate-300">{subtitle}</p>}
+    <Reveal className="mb-8 max-w-2xl">
+      {eyebrow && <p className="kicker mb-3">{eyebrow}</p>}
+      <h2 className="font-display text-3xl font-normal tracking-tight text-[var(--ink)] sm:text-4xl">{title}</h2>
+      {subtitle && <p className="mt-3 text-sm leading-6 text-[var(--quiet)]">{subtitle}</p>}
     </Reveal>
   );
 }

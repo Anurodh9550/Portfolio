@@ -2,13 +2,12 @@
 
 import { useMemo, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { projects, type ProjectCategory } from "@/lib/data";
-import { CursorHoverCard } from "./cursor-hover-card";
+import { projects, siteConfig, type ProjectCategory } from "@/lib/data";
 import { SectionHeading } from "./reveal";
 import { cn } from "@/lib/utils";
-import { ProjectLogo, TechLogo } from "./tech-logo";
+import { TechLogo } from "./tech-logo";
 
-const filters: ProjectCategory[] = ["All", "Marketplace", "IoT", "Business", "AI"];
+const filters: ProjectCategory[] = ["All", "ERP", "Marketplace", "Education", "OTT", "Academic"];
 
 export default function Projects() {
   const [filter, setFilter] = useState<ProjectCategory>("All");
@@ -18,23 +17,23 @@ export default function Projects() {
   );
 
   return (
-    <section id="projects" className="px-4 py-24 sm:px-6">
+    <section id="projects" className="border-t border-[var(--line)] px-4 py-16 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
-            eyebrow="Selected work"
-            title="Projects with a problem, a build and a result."
-            subtitle="Case studies from marketplaces, IoT, EV operations and AI workflows."
+            eyebrow="Projects"
+            title="Selected work"
+            subtitle="SPARS ERP and the platforms from Kalpna Traders, then two college projects."
           />
-          <div className="mb-10 flex flex-wrap gap-2">
+          <div className="mb-8 flex flex-wrap gap-2">
             {filters.map((item) => (
               <button
                 key={item}
                 type="button"
                 onClick={() => setFilter(item)}
                 className={cn(
-                  "rounded-full border px-3 py-1.5 text-xs",
-                  filter === item ? "border-[#3EC8FF] bg-[#3EC8FF] text-white" : "border-white/10 text-slate-300"
+                  "border px-3 py-1.5 text-xs",
+                  filter === item ? "border-[var(--mark)] bg-[var(--mark)] text-[var(--mark-ink)]" : "border-[var(--line)] text-[var(--quiet)]"
                 )}
               >
                 {item}
@@ -42,78 +41,55 @@ export default function Projects() {
             ))}
           </div>
         </div>
+
         <div className="grid gap-5">
           {visible.map((project) => (
-            <CursorHoverCard
-              key={project.title}
-              title={project.title}
-              description={project.summary}
-              details={[
-                { label: "Problem", text: project.problem },
-                { label: "Solution", text: project.solution },
-              ]}
-              className="grid overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#0c1526] lg:grid-cols-[0.9fr_1.1fr]"
-            >
-              <div className="relative min-h-[240px] bg-[#050910] p-6">
-                <div className="absolute inset-6 rounded-2xl border border-white/10 bg-gradient-to-br from-[#3EC8FF]/20 via-[#050910] to-[#2B6CFF]/20 p-4">
-                  <div className="mb-4 flex gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-white/30" />
-                    <span className="h-2 w-2 rounded-full bg-white/20" />
-                    <span className="h-2 w-2 rounded-full bg-white/10" />
-                  </div>
-                  <ProjectLogo title={project.title} />
-                  <p className="mt-4 font-display text-2xl text-white">{project.title}</p>
-                  <p className="mt-2 max-w-xs text-sm text-slate-300">{project.summary}</p>
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span key={tag} className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-2 py-1.5 text-[11px] text-slate-200">
-                        <TechLogo name={tag} size={14} />
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+            <article key={project.title} className="panel p-6 sm:p-8">
+              <p className="kicker">{project.category}</p>
+              <h3 className="mt-2 font-display text-2xl font-normal text-[var(--ink)]">{project.title}</h3>
+              <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--quiet)]">{project.summary}</p>
+              <p className="mt-3 text-sm text-[var(--faint)]">{project.ownership}</p>
+
+              <div className="mt-5 grid gap-4 border-t border-[var(--line)] pt-5 sm:grid-cols-2">
+                <div>
+                  <p className="kicker">Problem</p>
+                  <p className="mt-2 text-sm leading-6 text-[var(--quiet)]">{project.problem}</p>
+                </div>
+                <div>
+                  <p className="kicker">What I built</p>
+                  <p className="mt-2 text-sm leading-6 text-[var(--quiet)]">{project.solution}</p>
                 </div>
               </div>
-              <div className="p-6 sm:p-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-200">{project.category}</p>
-                <h3 className="mt-2 font-display text-2xl text-white">{project.title}</h3>
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <p className="text-xs uppercase tracking-wider text-slate-500">Problem</p>
-                    <p className="mt-1 text-sm leading-6 text-slate-300">{project.problem}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs uppercase tracking-wider text-slate-500">Solution</p>
-                    <p className="mt-1 text-sm leading-6 text-slate-300">{project.solution}</p>
-                  </div>
-                </div>
-                <ul className="mt-4 space-y-1 text-sm text-slate-300">
-                  {project.results.map((result) => (
-                    <li key={result}>• {result}</li>
-                  ))}
-                </ul>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-2.5 py-1 text-[11px] text-slate-200">
-                      <TechLogo name={tag} size={13} />
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-6 flex flex-wrap gap-3 text-sm">
-                  {project.href && (
-                    <a href={project.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-cyan-200 hover:text-white">
-                      Live Demo <ArrowUpRight className="h-4 w-4" />
-                    </a>
-                  )}
-                  <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-slate-300 hover:text-white">
-                    GitHub <ArrowUpRight className="h-4 w-4" />
+
+              <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-6 text-[var(--ink)]">
+                {project.results.map((result) => (
+                  <li key={result}>{result}</li>
+                ))}
+              </ul>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <span key={tag} className="inline-flex items-center gap-1.5 border border-[var(--line)] bg-[var(--chip)] px-2.5 py-1 text-[11px] text-[var(--ink)]">
+                    <TechLogo name={tag} size={13} />
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-4 text-sm">
+                {project.links.map((link) => (
+                  <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[var(--mark)] underline-offset-4 hover:underline">
+                    {link.label} <ArrowUpRight className="h-4 w-4" />
                   </a>
-                </div>
+                ))}
               </div>
-            </CursorHoverCard>
+            </article>
           ))}
         </div>
+
+        <a href={siteConfig.social.github} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-1 text-sm text-[var(--mark)] underline-offset-4 hover:underline">
+          More code on GitHub <ArrowUpRight className="h-4 w-4" />
+        </a>
       </div>
     </section>
   );

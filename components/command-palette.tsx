@@ -37,7 +37,7 @@ export default function CommandPalette() {
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
-        className="w-full max-w-lg overflow-hidden rounded-2xl border border-white/10 bg-[#0A1220] shadow-2xl"
+        className="panel w-full max-w-lg overflow-hidden shadow-lg"
         onClick={(event) => event.stopPropagation()}
       >
         <input
@@ -45,7 +45,7 @@ export default function CommandPalette() {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Jump to a section"
-          className="w-full border-b border-white/10 bg-transparent px-4 py-4 text-sm text-white outline-none"
+          className="w-full border-b border-[var(--line)] bg-transparent px-4 py-4 text-sm text-[var(--ink)] outline-none"
         />
         <ul className="max-h-72 overflow-auto p-2">
           {results.map((item) => (
@@ -53,13 +53,13 @@ export default function CommandPalette() {
               <a
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-xl px-3 py-2 text-sm text-slate-200 hover:bg-white/5"
+                className="block px-3 py-2 text-sm text-[var(--ink)] hover:bg-[var(--chip)]"
               >
                 {item.name}
               </a>
             </li>
           ))}
-          {results.length === 0 && <li className="px-3 py-6 text-sm text-slate-500">No matching section.</li>}
+          {results.length === 0 && <li className="px-3 py-6 text-sm text-[var(--faint)]">No matching section.</li>}
         </ul>
       </div>
     </div>
