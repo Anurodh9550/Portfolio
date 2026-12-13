@@ -18,7 +18,7 @@ const display = Source_Serif_4({
 
 const title = "Anurodh Kumar | Python Full Stack Developer";
 const description =
-  "Anurodh Kumar is a Python Full Stack Developer at Kalpna Traders, based in Delhi. He builds ERP, CRM and web platforms with Next.js, Django and PostgreSQL, including Old Car Bazar, GBET Online and an OTT platform.";
+  "Anurodh Kumar is a Python Full Stack Developer at Kalpna Traders, based in Delhi. He builds ERP, CRM and client websites with Next.js, Django and PostgreSQL.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

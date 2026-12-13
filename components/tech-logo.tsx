@@ -16,6 +16,7 @@ const slugs: Record<string, string> = {
   Flutter: "flutter",
   pandas: "pandas",
   NumPy: "numpy",
+  Matplotlib: "matplotlib",
   "scikit-learn": "scikitlearn",
   "Google Maps": "googlemaps",
   Mapbox: "mapbox",

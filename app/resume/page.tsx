@@ -8,6 +8,7 @@ export const metadata: Metadata = {
 
 const jobs = experiences.filter((item) => item.type === "job");
 const internships = experiences.filter((item) => item.type === "internship");
+const clientWork = projects.filter((project) => project.category !== "Academic");
 const academic = projects.filter((project) => project.category === "Academic");
 
 export default function ResumePage() {
@@ -94,6 +95,28 @@ export default function ResumePage() {
               </div>
             ))}
           </div>
+        </section>
+
+        <section className="mt-5">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Client work at Kalpna Traders</h2>
+          <ul className="mt-2 space-y-1 text-sm leading-6 text-slate-700">
+            {clientWork.map((project) => {
+              const live = project.links.find((link) => link.label === "Live site");
+              return (
+                <li key={project.title}>
+                  <span className="font-semibold text-slate-800">{project.title}</span>
+                  {" — "}
+                  {project.summary}
+                  {live ? (
+                    <>
+                      {" "}
+                      <a href={live.href}>{live.href.replace(/^https:\/\//, "").replace(/\/$/, "")}</a>
+                    </>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
         </section>
 
         <section className="mt-5">

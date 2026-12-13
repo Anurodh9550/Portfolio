@@ -7,7 +7,7 @@ import { SectionHeading } from "./reveal";
 import { cn } from "@/lib/utils";
 import { TechLogo } from "./tech-logo";
 
-const filters: ProjectCategory[] = ["All", "ERP", "Marketplace", "Education", "OTT", "Academic"];
+const filters: ProjectCategory[] = ["All", "ERP", "Education", "Commerce", "Community", "OTT", "Academic"];
 
 export default function Projects() {
   const [filter, setFilter] = useState<ProjectCategory>("All");
@@ -23,7 +23,7 @@ export default function Projects() {
           <SectionHeading
             eyebrow="Projects"
             title="Selected work"
-            subtitle="SPARS ERP and the platforms from Kalpna Traders, then two college projects."
+            subtitle="Company ERP first, then the live client sites from Kalpna Traders, then two college projects."
           />
           <div className="mb-8 flex flex-wrap gap-2">
             {filters.map((item) => (

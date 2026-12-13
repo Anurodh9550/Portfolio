@@ -28,10 +28,10 @@ export default function Navbar() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <a href="#home" className="font-display text-lg text-[var(--ink)]">
+        <a href="#home" className="shrink-0 whitespace-nowrap font-display text-lg text-[var(--ink)]">
           {siteConfig.name}
         </a>
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-5 lg:flex">
           {navItems.map((item) => (
             <a key={item.href} href={item.href} className="text-sm text-[var(--quiet)] transition hover:text-[var(--ink)]">
               {item.name}
@@ -53,13 +53,13 @@ export default function Navbar() {
           <a href="#contact" className="hidden bg-[var(--mark)] px-3 py-2 text-sm font-medium text-[var(--mark-ink)] sm:inline-flex">
             Contact
           </a>
-          <button type="button" className="flex h-9 w-9 items-center justify-center text-[var(--ink)] md:hidden" aria-label="Menu" onClick={() => setOpen((v) => !v)}>
+          <button type="button" className="flex h-9 w-9 items-center justify-center text-[var(--ink)] lg:hidden" aria-label="Menu" onClick={() => setOpen((v) => !v)}>
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
       {open && (
-        <div className="border-t border-[var(--line)] bg-[var(--paper)] px-4 py-3 md:hidden">
+        <div className="border-t border-[var(--line)] bg-[var(--paper)] px-4 py-3 lg:hidden">
           {navItems.map((item) => (
             <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="block py-2 text-sm text-[var(--ink)]">
               {item.name}

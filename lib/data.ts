@@ -8,7 +8,7 @@ export const siteConfig = {
   headline: "I build ERP, CRM and web platforms with Next.js, Django and PostgreSQL.",
   tagline: "Full Stack Developer at Kalpna Traders since March 2026. B.Tech CSE, 2025.",
   about:
-    "I develop business applications and web platforms with Next.js, React, Tailwind CSS, Python, Django, Django REST Framework and PostgreSQL. That work covers ERP and CRM workflows, REST APIs, database integrations, a used-car marketplace, an education portal and an OTT application. I can build and connect the frontend, backend and database, then deploy the application.",
+    "I develop business applications and web platforms with Next.js, React, Tailwind CSS, Python, Django, Django REST Framework and PostgreSQL. That work covers ERP and CRM workflows, REST APIs, database integrations, and client sites for education, commerce and organisations, including a used-car marketplace and an OTT application. I can build and connect the frontend, backend and database, then deploy the application.",
   career:
     "I have been doing this full time at Kalpna Traders since March 2026, and I am open to full-time Python and full stack roles.",
   summary:
@@ -108,7 +108,7 @@ export const techGroups = [
 export const exposure = [
   { title: "IoT & Sensors", items: ["ESP32", "MQ135", "DHT11/DHT22", "GPS"] },
   { title: "Mobile & Maps", items: ["Flutter", "Firebase Realtime Database", "Google Maps", "Mapbox"] },
-  { title: "Machine Learning", items: ["pandas", "NumPy", "scikit-learn", "Linear Regression"] },
+  { title: "Machine Learning", items: ["pandas", "NumPy", "Matplotlib", "scikit-learn", "Linear Regression"] },
 ];
 
 export const skillCharts = [
@@ -119,7 +119,7 @@ export const skillCharts = [
   { name: "Cloud Deployment", level: 78 },
 ];
 
-export type ProjectCategory = "All" | "ERP" | "Marketplace" | "Education" | "OTT" | "Academic";
+export type ProjectCategory = "All" | "ERP" | "Education" | "Commerce" | "Community" | "OTT" | "Academic";
 
 export interface ProjectLink {
   label: string;
@@ -153,11 +153,14 @@ export const projects: Project[] = [
       "Billing covers invoices, quotations and financial records",
     ],
     tags: ["Next.js", "Django", "PostgreSQL", "REST APIs"],
-    links: [{ label: "GitHub", href: "https://github.com/Anurodh9550/sparselectric" }],
+    links: [
+      { label: "Live site", href: "https://company-pi-iota.vercel.app/" },
+      { label: "GitHub", href: "https://github.com/Anurodh9550/sparselectric" },
+    ],
   },
   {
     title: "Old Car Bazar",
-    category: "Marketplace",
+    category: "Commerce",
     summary: "Used-car marketplace for discovery, dealer profiles and buyer inquiries.",
     ownership: "Full stack product built at Kalpna Traders.",
     problem: "Buyers and dealers needed a single place to publish vehicles and collect inquiries.",
@@ -178,12 +181,81 @@ export const projects: Project[] = [
     ownership: "Full stack product built at Kalpna Traders.",
     problem: "The education work needed its own portal, separate from the ERP and the marketplace.",
     solution: "Developed GBET Online as an education portal, with a Next.js frontend and a Python backend.",
-    results: ["Frontend and backend repositories are public"],
+    results: ["Education portal is live"],
     tags: ["Next.js", "Python", "REST APIs"],
     links: [
+      { label: "Live site", href: "https://gbet-online.vercel.app/" },
       { label: "Frontend", href: "https://github.com/Anurodh9550/GBET_online" },
       { label: "Backend", href: "https://github.com/Anurodh9550/GBET-online-Backend" },
     ],
+  },
+  {
+    title: "Gautam Buddha College of Education",
+    category: "Education",
+    summary: "College site for programmes and admissions at Gautam Buddha College of Education, Jalaun.",
+    ownership: "Built at Kalpna Traders.",
+    problem: "The college needed a public site for its programmes and the 2026–27 admission counseling.",
+    solution:
+      "Built the college website with programme pages for BDS, D-Pharma, paramedical, veterinary, commerce and management, plus the admission counseling entry.",
+    results: ["Programmes and session 2026–27 counseling are on the public site"],
+    tags: ["Next.js", "Vercel"],
+    links: [{ label: "Live site", href: "https://gbt-am8k.vercel.app/" }],
+  },
+  {
+    title: "Gautam Buddha Educational Trust",
+    category: "Education",
+    summary: "Public site for Gautam Buddha Technical Education Group, under the educational trust.",
+    ownership: "Built at Kalpna Traders.",
+    problem: "The trust needed one site for programmes, the admission path, and student and faculty entry.",
+    solution:
+      "Built the GBTE site around apply, learn and succeed, with diploma, degree and certificate programmes, plus student and faculty login entry points.",
+    results: ["Programme catalogue and login entry points are public"],
+    tags: ["Next.js", "Vercel"],
+    links: [{ label: "Live site", href: "https://gbte-gamma.vercel.app/" }],
+  },
+  {
+    title: "Book My Global",
+    category: "Education",
+    summary: "Admission counseling site for study-abroad programmes.",
+    ownership: "Built at Kalpna Traders.",
+    problem: "Counseling for overseas admissions needed its own site, separate from the college pages.",
+    solution: "Built a counseling site covering medical, engineering and business study options, with university listings and a contact path.",
+    results: ["Medical, engineering and business counseling paths are on the live site"],
+    tags: ["Next.js", "Vercel"],
+    links: [{ label: "Live site", href: "https://counslling.vercel.app/" }],
+  },
+  {
+    title: "Kila Energy",
+    category: "Commerce",
+    summary: "Ecommerce catalogue for Kila Energy lithium cells, packs and related parts.",
+    ownership: "Built at Kalpna Traders.",
+    problem: "Kila needed a public catalogue for cells, BMS boards, packs and accessories.",
+    solution: "Built the storefront with product lines for NMC and LFP cells, BMS, EV packs, solar and inverter batteries, and pack-building parts.",
+    results: ["Product lines are browsable on the live store"],
+    tags: ["Next.js", "Vercel"],
+    links: [{ label: "Live site", href: "https://kila-f3b7.vercel.app/" }],
+  },
+  {
+    title: "Kila Massage Chair",
+    category: "Commerce",
+    summary: "Product site for Kila massage chairs.",
+    ownership: "Built at Kalpna Traders.",
+    problem: "The massage-chair range needed a public catalogue separate from the battery store.",
+    solution: "Built a product site for the chair range, with categories, feature highlights and a contact number.",
+    results: ["Chair catalogue is live"],
+    tags: ["Next.js", "Vercel"],
+    links: [{ label: "Live site", href: "https://message-chair-cg7l.vercel.app/" }],
+  },
+  {
+    title: "Rashtriya Gau Seva",
+    category: "Community",
+    summary: "Organisation site for Rashtriya Gau Seva Sangh.",
+    ownership: "Built at Kalpna Traders.",
+    problem: "The sangh needed a public site for its gaushala work, volunteers and contact details.",
+    solution: "Built the organisation website with the mission, volunteer call and contact details.",
+    results: ["Public site is live with contact and volunteer information"],
+    tags: ["Next.js", "Vercel"],
+    links: [{ label: "Live site", href: "https://gau-seva-seven.vercel.app/" }],
   },
   {
     title: "OTT Platform",
@@ -192,9 +264,12 @@ export const projects: Project[] = [
     ownership: "Full stack product built at Kalpna Traders.",
     problem: "Video browsing needs accounts, a catalog and an API, not only a player.",
     solution: "Developed the platform with Next.js on the frontend and Django REST Framework with PostgreSQL on the backend.",
-    results: ["Code is public on GitHub"],
+    results: ["Streaming site is live", "Code is public on GitHub"],
     tags: ["Next.js", "Django REST", "PostgreSQL"],
-    links: [{ label: "GitHub", href: "https://github.com/Anurodh9550/OTT" }],
+    links: [
+      { label: "Live site", href: "https://ott-6v3r.vercel.app/" },
+      { label: "GitHub", href: "https://github.com/Anurodh9550/OTT" },
+    ],
   },
   {
     title: "Smart Air Pollution Monitoring System",
@@ -291,14 +366,14 @@ export const experiences = [
     role: "Full Stack Developer",
     company: "Kalpna Traders",
     period: "March 2026 – Present",
-    summary: "Independent full stack work on the company ERP and on customer-facing web platforms.",
+    summary: "Independent full stack work on the company ERP and on client websites and product platforms.",
     highlights: [
       "Independently designed and developed SPARS ERP for centralized company operations and business management.",
       "Built CRM and lead management workflows for multiple business verticals, including lead handling, follow-ups and sales activities.",
       "Developed employee management, attendance management and GPS-based location tracking.",
       "Implemented billing and invoicing workflows, including company billing, invoice generation, quotations and financial records.",
       "Worked on sales, dealer management, service, supply chain and other administration modules inside the ERP.",
-      "Developed Old Car Bazar (used-car marketplace), GBET Online (education portal) and an OTT platform.",
+      "Developed client sites and products, including Old Car Bazar, GBET Online, Gautam Buddha College and Trust sites, Kila storefronts, Rashtriya Gau Seva, an admission counseling site and an OTT platform.",
       "Built responsive interfaces with Next.js, React and Tailwind CSS, and REST APIs with Python, Django and Django REST Framework.",
       "Designed and integrated PostgreSQL databases, connected the frontend to those APIs, and deployed with Vercel and Render.",
       "Integrated Cloudinary for media the applications needed.",
