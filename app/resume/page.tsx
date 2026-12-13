@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { credentials, education, experiences, exposure, projects, siteConfig, techGroups } from "@/lib/data";
+import { credentials, education, experiences, exposure, learningNote, projects, siteConfig, techGroups } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Resume | Anurodh Kumar",
@@ -141,6 +141,7 @@ export default function ResumePage() {
               </div>
             ))}
           </dl>
+          <p className="mt-2 text-sm leading-6 text-slate-600">{learningNote}</p>
         </section>
 
         <section className="mt-5">

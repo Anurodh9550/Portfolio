@@ -102,14 +102,20 @@ export const techGroups = [
   { title: "Frontend", items: ["Next.js", "React", "HTML5", "CSS3", "Tailwind CSS"] },
   { title: "Database", items: ["PostgreSQL", "MySQL", "Firebase", "MongoDB"] },
   { title: "Tools & Platforms", items: ["Git", "GitHub", "Vercel", "Render", "Cloudinary"] },
-  { title: "Core areas", items: ["API Integration", "Database Design", "ERP/CRM Workflows", "Basic ML"] },
+  { title: "Core areas", items: ["API Integration", "Database Design", "ERP/CRM Workflows", "DSA", "Basic ML"] },
 ];
 
 export const exposure = [
   { title: "IoT & Sensors", items: ["ESP32", "MQ135", "DHT11/DHT22", "GPS"] },
   { title: "Mobile & Maps", items: ["Flutter", "Firebase Realtime Database", "Google Maps", "Mapbox"] },
-  { title: "Machine Learning", items: ["pandas", "NumPy", "Matplotlib", "scikit-learn", "Linear Regression"] },
+  {
+    title: "Machine Learning",
+    items: ["pandas", "NumPy", "Matplotlib", "Seaborn", "scikit-learn", "Data cleaning", "Data preparation", "Linear Regression"],
+  },
+  { title: "Data tools", items: ["Excel", "Power BI"] },
 ];
+
+export const learningNote = "AI agents: preparation is in progress. Not listed as a completed skill.";
 
 export const skillCharts = [
   { name: "Python & Django", level: 92 },

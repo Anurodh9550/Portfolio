@@ -1,6 +1,6 @@
 "use client";
 
-import { exposure, techGroups } from "@/lib/data";
+import { exposure, learningNote, techGroups } from "@/lib/data";
 import { SectionHeading } from "./reveal";
 import { TechLogo } from "./tech-logo";
 
@@ -11,7 +11,7 @@ export default function Skills() {
         <SectionHeading
           eyebrow="Skills"
           title="Technical skills"
-          subtitle="Same groups as on my resume. The last row is extra exposure from college projects, not the day-to-day stack."
+          subtitle="Same groups as on my resume. The lower row is extra data, IoT and mobile work, not the day-to-day ERP stack."
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {techGroups.map((group) => (
@@ -43,6 +43,7 @@ export default function Skills() {
             </article>
           ))}
         </div>
+        <p className="mt-4 text-sm leading-6 text-[var(--faint)]">{learningNote}</p>
       </div>
     </section>
   );
