@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamVault OTT Platform — Complete Documentation</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 18mm 25mm 18mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.55;
+      color: #1a1a1a;
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 20px;
+      background: #fff;
+    }
+    h1 { font-size: 22pt; color: #E50914; border-bottom: 3px solid #E50914; padding-bottom: 8px; margin-top: 32px; page-break-after: avoid; }
+    h2 { font-size: 16pt; color: #141414; margin-top: 28px; page-break-after: avoid; border-left: 4px solid #E50914; padding-left: 10px; }
+    h3 { font-size: 13pt; color: #333; margin-top: 20px; page-break-after: avoid; }
+    h4 { font-size: 11pt; color: #555; margin-top: 14px; }
+    p { margin: 8px 0; text-align: justify; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 10pt; page-break-inside: avoid; }
+    th { background: #141414; color: #fff; padding: 8px 10px; text-align: left; font-weight: 600; }
+    td { border: 1px solid #ddd; padding: 7px 10px; vertical-align: top; }
+    tr:nth-child(even) td { background: #f9f9f9; }
+    pre, code { font-family: 'Consolas', 'Courier New', monospace; font-size: 9pt; background: #f4f4f4; }
+    pre { padding: 12px; border-radius: 4px; border: 1px solid #e0e0e0; overflow-x: auto; white-space: pre-wrap; page-break-inside: avoid; }
+    code { padding: 2px 5px; border-radius: 3px; }
+    .cover {
+      text-align: center;
+      padding: 80px 40px 60px;
+      page-break-after: always;
+      min-height: 260mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .cover h1 { font-size: 36pt; border: none; color: #E50914; margin: 0; }
+    .cover h2 { font-size: 18pt; border: none; color: #333; font-weight: 400; padding: 0; margin: 10px 0; }
+    .cover .subtitle { font-size: 13pt; color: #666; margin: 30px 0; }
+    .cover .meta { font-size: 11pt; color: #888; margin-top: 40px; line-height: 2; }
+    .cover .logo { font-size: 48pt; margin-bottom: 20px; }
+    .toc { page-break-after: always; }
+    .toc ol { line-height: 2.2; font-size: 12pt; }
+    .toc a { color: #E50914; text-decoration: none; }
+    .page-break { page-break-after: always; }
+    .badge { display: inline-block; background: #E50914; color: white; padding: 3px 10px; border-radius: 12px; font-size: 9pt; }
+    .note { background: #fff8e1; border-left: 4px solid #ffc107; padding: 10px 14px; margin: 12px 0; font-size: 10pt; }
+    hr { border: none; border-top: 1px solid #eee; margin: 24px 0; }
+    @media print {
+      body { padding: 0; }
+      .no-print { display: none; }
+      h1, h2, h3 { page-break-after: avoid; }
+      table, pre { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="logo">🎬</div>
+  <h1>STREAMVAULT</h1>
+  <h2>OTT Streaming Platform</h2>
+  <p class="subtitle">Complete Technical Documentation<br/>Use Cases · Architecture · Database · APIs · Deployment</p>
+  <div class="meta">
+    <strong>Version:</strong> 1.0 &nbsp;|&nbsp; <strong>Date:</strong> June 19, 2026<br/>
+    <strong>Status:</strong> <span class="badge">Production Ready</span><br/><br/>
+    <strong>Tech Stack:</strong> Next.js 15 · Django REST · PostgreSQL · AWS · Razorpay<br/>
+    <em>Netflix-style OTT Platform Documentation</em>
+  </div>
+</div>
+
+<div class="toc">
+  <h1>Table of Contents</h1>
+  <ol>
+    <li>Executive Summary</li>
+    <li>Actors & User Roles</li>
+    <li>System Architecture</li>
+    <li>Use Case Diagrams</li>
+    <li>Detailed Use Cases</li>
+    <li>Business Rules</li>
+    <li>Database Schema</li>
+    <li>API Reference</li>
+    <li>Project Folder Structure</li>
+    <li>AWS Integration</li>
+    <li>Razorpay Integration</li>
+    <li>Security Requirements</li>
+    <li>Deployment Guide</li>
+    <li>Non-Functional Requirements</li>
+    <li>Appendix — Frontend Pages</li>
+  </ol>
+</div>
+
+<!-- Content injected by build script, or open markdown alongside -->
+<div class="no-print note">
+  <strong>PDF Export Instructions:</strong><br/>
+  1. Run: <code>node docs/generate-pdf.js</code> to auto-generate PDF<br/>
+  2. Or open this file in Chrome → Ctrl+P → Save as PDF → A4, margins Default<br/>
+  3. Or use the generated file: <code>docs/StreamVault_OTT_Documentation.pdf</code>
+</div>
+
+</body>
+</html>

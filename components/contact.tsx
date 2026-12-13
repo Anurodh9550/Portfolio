@@ -1,194 +1,99 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useState } from "react";
-import { Mail, MapPin, Send, Phone, Check, ArrowRight } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/lib/data";
-import SectionHeading from "./section-heading";
+import { SectionHeading } from "./reveal";
+import { Button } from "./ui/button";
+
+type FormValues = {
+  name: string;
+  email: string;
+  projectType: string;
+  budget: string;
+  message: string;
+};
+
+const projectTypes = ["Web application", "Django API", "Next.js website", "AI solution", "Automation", "Other"];
+const budgets = ["Under ₹25,000", "₹25,000 – ₹75,000", "₹75,000 – ₹2,00,000", "₹2,00,000+", "Not sure yet"];
 
 export default function Contact() {
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [sent, setSent] = useState(false);
+  const { register, handleSubmit, formState: { errors }, reset } = useForm<FormValues>({
+    defaultValues: { projectType: projectTypes[0], budget: budgets[4] },
+  });
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setLoading(true);
-    await new Promise((r) => setTimeout(r, 1200));
-    setLoading(false);
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
-    (e.target as HTMLFormElement).reset();
+  const onSubmit = (values: FormValues) => {
+    const body = encodeURIComponent(
+      `Name: ${values.name}\nEmail: ${values.email}\nProject: ${values.projectType}\nBudget: ${values.budget}\n\n${values.message}`
+    );
+    window.location.href = `mailto:${siteConfig.email}?subject=${encodeURIComponent(`${values.projectType} inquiry`)}&body=${body}`;
+    setSent(true);
+    reset();
   };
 
-  const contactInfo = [
-    {
-      icon: Mail,
-      label: "Email",
-      value: siteConfig.email,
-      href: `mailto:${siteConfig.email}`,
-    },
-    {
-      icon: Phone,
-      label: "Phone",
-      value: siteConfig.phone,
-      href: `tel:${siteConfig.phone.replace(/\s/g, "")}`,
-    },
-    {
-      icon: MapPin,
-      label: "Location",
-      value: siteConfig.location,
-      href: "#",
-    },
+  const links = [
+    { label: "LinkedIn", href: siteConfig.social.linkedin, icon: Linkedin, value: "Anurodh Kumar" },
+    { label: "GitHub", href: siteConfig.social.github, icon: Github, value: "Anurodh9550" },
+    { label: "Email", href: siteConfig.social.email, icon: Mail, value: siteConfig.email },
+    { label: "WhatsApp", href: siteConfig.whatsapp, icon: MessageCircle, value: siteConfig.phone },
   ];
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Contact"
-          title="Let's build something great"
-          subtitle="Got a project in mind? Drop me a line — I'd love to chat."
-        />
-
-        <div className="mt-16 grid lg:grid-cols-5 gap-6 max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-2 space-y-4"
-          >
-            <div className="glass rounded-3xl p-7 relative overflow-hidden">
-              <div className="absolute -top-20 -left-20 w-40 h-40 rounded-full bg-violet-500/20 blur-3xl" />
-              <h3 className="font-display font-bold text-2xl mb-3 relative">
-                Let&apos;s talk.
-              </h3>
-              <p className="text-muted-foreground leading-relaxed relative mb-6">
-                Whether you have a project, an idea, or just want to say
-                hello, my inbox is always open.
-              </p>
-
-              <div className="space-y-3 relative">
-                {contactInfo.map((info) => {
-                  const Icon = info.icon;
-                  return (
-                    <motion.a
-                      key={info.label}
-                      href={info.href}
-                      whileHover={{ x: 4 }}
-                      className="flex items-center gap-3 p-3 rounded-2xl hover:bg-primary/5 transition-colors group"
-                    >
-                      <div className="p-2.5 rounded-xl bg-primary/10 border border-primary/20 text-primary">
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="text-xs text-muted-foreground">
-                          {info.label}
-                        </div>
-                        <div className="text-sm font-medium truncate">
-                          {info.value}
-                        </div>
-                      </div>
-                      <ArrowRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </motion.a>
-                  );
-                })}
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.form
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6 }}
-            onSubmit={handleSubmit}
-            className="lg:col-span-3 glass rounded-3xl p-7 md:p-8 space-y-5"
-          >
-            <div className="grid md:grid-cols-2 gap-4">
-              <Field label="Name" name="name" placeholder="Your name" required />
-              <Field
-                label="Email"
-                name="email"
-                type="email"
-                placeholder="you@example.com"
-                required
-              />
-            </div>
-            <Field
-              label="Subject"
-              name="subject"
-              placeholder="What's this about?"
-            />
-            <div>
-              <label className="block text-sm font-medium mb-2 text-muted-foreground">
-                Message
-              </label>
-              <textarea
-                name="message"
-                rows={5}
-                required
-                placeholder="Tell me about your project..."
-                className="w-full px-4 py-3 rounded-2xl bg-card/60 border border-border/60 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all resize-none"
-              />
-            </div>
-
-            <motion.button
-              type="submit"
-              disabled={loading || submitted}
-              whileHover={{ scale: 1.01 }}
-              whileTap={{ scale: 0.99 }}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-foreground text-background font-medium hover:opacity-90 transition-opacity disabled:opacity-60"
-            >
-              {loading ? (
-                <>
-                  <span className="w-4 h-4 border-2 border-background/30 border-t-background rounded-full animate-spin" />
-                  Sending...
-                </>
-              ) : submitted ? (
-                <>
-                  <Check className="w-4 h-4" />
-                  Message sent!
-                </>
-              ) : (
-                <>
-                  <Send className="w-4 h-4" />
-                  Send Message
-                </>
-              )}
-            </motion.button>
-          </motion.form>
+    <section id="contact" className="px-4 py-24 sm:px-6">
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+        <div>
+          <SectionHeading eyebrow="Contact" title="Tell me what you want to build." subtitle="Recruiters, founders and teams — send the brief and I’ll reply with a clear next step." />
+          <div className="space-y-3">
+            {links.map((link) => {
+              const Icon = link.icon;
+              return (
+                <a key={link.label} href={link.href} target={link.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#0c1526] px-4 py-3 text-sm text-slate-200 shadow-[0_10px_24px_rgba(2,8,20,0.25)] transition duration-300 hover:border-[#3EC8FF]/50 hover:shadow-[0_18px_36px_rgba(2,8,20,0.5)]">
+                  <Icon className="h-4 w-4 text-cyan-200" />
+                  <span>
+                    <span className="block text-xs text-slate-500">{link.label}</span>
+                    {link.value}
+                  </span>
+                </a>
+              );
+            })}
+          </div>
         </div>
+        <form onSubmit={handleSubmit(onSubmit)} className="rounded-[1.75rem] border border-white/10 bg-[#0c1526] p-6 shadow-[0_16px_40px_rgba(2,8,20,0.35)] transition duration-300 hover:border-[#3EC8FF]/35 hover:shadow-[0_24px_50px_rgba(2,8,20,0.55)]" noValidate>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="text-sm text-slate-300">
+              Name
+              <input className="field mt-1" {...register("name", { required: "Name is required" })} />
+              {errors.name && <span className="text-xs text-red-400">{errors.name.message}</span>}
+            </label>
+            <label className="text-sm text-slate-300">
+              Email
+              <input type="email" className="field mt-1" {...register("email", { required: "Email is required", pattern: { value: /^\S+@\S+\.\S+$/, message: "Enter a valid email" } })} />
+              {errors.email && <span className="text-xs text-red-400">{errors.email.message}</span>}
+            </label>
+            <label className="text-sm text-slate-300">
+              Project Type
+              <select className="field mt-1" {...register("projectType", { required: true })}>
+                {projectTypes.map((type) => <option key={type}>{type}</option>)}
+              </select>
+            </label>
+            <label className="text-sm text-slate-300">
+              Budget
+              <select className="field mt-1" {...register("budget", { required: true })}>
+                {budgets.map((budget) => <option key={budget}>{budget}</option>)}
+              </select>
+            </label>
+          </div>
+          <label className="mt-4 block text-sm text-slate-300">
+            Message
+            <textarea rows={5} className="field mt-1 resize-none" {...register("message", { required: "Message is required", minLength: { value: 12, message: "Add a little more detail" } })} />
+            {errors.message && <span className="text-xs text-red-400">{errors.message.message}</span>}
+          </label>
+          <Button type="submit" className="mt-5 w-full">Send inquiry</Button>
+          {sent && <p className="mt-3 text-sm text-emerald-400">Your email app is opening with this brief.</p>}
+        </form>
       </div>
     </section>
-  );
-}
-
-function Field({
-  label,
-  name,
-  type = "text",
-  placeholder,
-  required,
-}: {
-  label: string;
-  name: string;
-  type?: string;
-  placeholder?: string;
-  required?: boolean;
-}) {
-  return (
-    <div>
-      <label className="block text-sm font-medium mb-2 text-muted-foreground">
-        {label}
-      </label>
-      <input
-        type={type}
-        name={name}
-        required={required}
-        placeholder={placeholder}
-        className="w-full px-4 py-3 rounded-2xl bg-card/60 border border-border/60 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
-      />
-    </div>
   );
 }

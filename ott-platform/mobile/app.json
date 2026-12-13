@@ -1,0 +1,22 @@
+export default {
+  expo: {
+    name: 'StreamVault',
+    slug: 'streamvault',
+    version: '1.0.0',
+    orientation: 'portrait',
+    icon: './assets/icon.png',
+    scheme: 'streamvault',
+    userInterfaceStyle: 'dark',
+    splash: {
+      backgroundColor: '#141414',
+    },
+    ios: { supportsTablet: true, bundleIdentifier: 'com.streamvault.app' },
+    android: {
+      adaptiveIcon: { backgroundColor: '#141414' },
+      package: 'com.streamvault.app',
+    },
+    extra: {
+      apiUrl: process.env.EXPO_PUBLIC_API_URL || 'http://localhost:8000/api',
+    },
+  },
+};

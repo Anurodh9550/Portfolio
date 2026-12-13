@@ -2,37 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-[#0F172A] px-3 py-2.5 text-sm text-[#F8FAFC] outline-none transition focus:border-[#3EC8FF];
+  }
+}
+
+html.light body,
+html.light .site-bg {
+  background: #f5f7fb !important;
+  color: #0b0f19;
+}
+
+html.light h1,
+html.light h2,
+html.light h3,
+html.light .text-white {
+  color: #0b0f19;
+}
+
+html.light .bg-primary,
+html.light .bg-\[\#3EC8FF\],
+html.light .bg-\[\#3EC8FF\] .text-white {
+  color: #ffffff !important;
+}
+
+html.light .text-\[\#F8FAFC\] {
+  color: #0f172a;
+}
+
+html.light .text-slate-200,
+html.light .text-slate-300,
+html.light .text-slate-400 {
+  color: #334155;
+}
+
 @layer base {
-  :root {
+  :root,
+  .dark {
+    --background: 216 47% 4%;
+    --foreground: 200 40% 96%;
+    --card: 216 40% 8%;
+    --primary: 193 100% 62%;
+    --primary-foreground: 216 47% 6%;
+    --accent: 222 100% 58%;
+    --accent-foreground: 200 40% 96%;
+    --highlight: 193 100% 62%;
+    --muted: 216 30% 12%;
+    --muted-foreground: 210 20% 74%;
+    --border: 214 28% 16%;
+    --ring: 193 100% 62%;
+    --grid: rgba(255, 255, 255, 0.05);
+  }
+
+  .light {
     --background: 210 40% 98%;
     --foreground: 222 47% 11%;
     --card: 0 0% 100%;
-    --primary: 174 80% 40%;
+    --primary: 217 91% 50%;
     --primary-foreground: 0 0% 100%;
-    --accent: 258 90% 66%;
+    --accent: 258 90% 56%;
     --accent-foreground: 0 0% 100%;
-    --highlight: 12 88% 65%;
+    --highlight: 188 94% 35%;
     --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted-foreground: 215 16% 40%;
     --border: 214 32% 91%;
-    --ring: 174 80% 40%;
-    --grid: rgba(15, 23, 42, 0.07);
-  }
-
-  .dark {
-    --background: 222 47% 5%;
-    --foreground: 210 40% 98%;
-    --card: 222 47% 8%;
-    --primary: 172 76% 55%;
-    --primary-foreground: 222 47% 8%;
-    --accent: 258 90% 75%;
-    --accent-foreground: 222 47% 8%;
-    --highlight: 12 88% 70%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-    --border: 217 33% 17%;
-    --ring: 172 76% 55%;
-    --grid: rgba(148, 163, 184, 0.09);
+    --ring: 217 91% 50%;
+    --grid: rgba(15, 23, 42, 0.06);
   }
 
   * {

@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>StreamVault OTT Platform Documentation</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 18mm 25mm 18mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.55;
+      color: #1a1a1a;
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 20px;
+      background: #fff;
+    }
+    h1 { font-size: 22pt; color: #E50914; border-bottom: 3px solid #E50914; padding-bottom: 8px; margin-top: 32px; page-break-after: avoid; }
+    h2 { font-size: 16pt; color: #141414; margin-top: 28px; page-break-after: avoid; border-left: 4px solid #E50914; padding-left: 10px; }
+    h3 { font-size: 13pt; color: #333; margin-top: 20px; page-break-after: avoid; }
+    h4 { font-size: 11pt; color: #555; margin-top: 14px; }
+    p { margin: 8px 0; text-align: justify; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 10pt; page-break-inside: avoid; }
+    th { background: #141414; color: #fff; padding: 8px 10px; text-align: left; font-weight: 600; }
+    td { border: 1px solid #ddd; padding: 7px 10px; vertical-align: top; }
+    tr:nth-child(even) td { background: #f9f9f9; }
+    pre, code { font-family: 'Consolas', 'Courier New', monospace; font-size: 9pt; background: #f4f4f4; }
+    pre { padding: 12px; border-radius: 4px; border: 1px solid #e0e0e0; overflow-x: auto; white-space: pre-wrap; page-break-inside: avoid; }
+    code { padding: 2px 5px; border-radius: 3px; }
+    .cover {
+      text-align: center;
+      padding: 80px 40px 60px;
+      page-break-after: always;
+      min-height: 260mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .cover h1 { font-size: 36pt; border: none; color: #E50914; margin: 0; }
+    .cover h2 { font-size: 18pt; border: none; color: #333; font-weight: 400; padding: 0; margin: 10px 0; }
+    .cover .subtitle { font-size: 13pt; color: #666; margin: 30px 0; }
+    .cover .meta { font-size: 11pt; color: #888; margin-top: 40px; line-height: 2; }
+    .cover .logo { font-size: 48pt; margin-bottom: 20px; }
+    .toc { page-break-after: always; }
+    .toc ol { line-height: 2.2; font-size: 12pt; }
+    .toc a { color: #E50914; text-decoration: none; }
+    .page-break { page-break-after: always; }
+    .badge { display: inline-block; background: #E50914; color: white; padding: 3px 10px; border-radius: 12px; font-size: 9pt; }
+    .note { background: #fff8e1; border-left: 4px solid #ffc107; padding: 10px 14px; margin: 12px 0; font-size: 10pt; }
+    hr { border: none; border-top: 1px solid #eee; margin: 24px 0; }
+    @media print {
+      body { padding: 0; }
+      .no-print { display: none; }
+      h1, h2, h3 { page-break-after: avoid; }
+      table, pre { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="logo">🎬</div>
+  <h1>STREAMVAULT</h1>
+  <h2>OTT Streaming Platform</h2>
+  <p class="subtitle">Complete Technical Documentation<br/>Use Cases · Architecture · Database · APIs · Deployment</p>
+  <div class="meta">
+    <strong>Version:</strong> 1.0 &nbsp;|&nbsp; <strong>Date:</strong> June 19, 2026<br/>
+    <strong>Status:</strong> <span class="badge">Production Ready</span><br/><br/>
+    <strong>Tech Stack:</strong> Next.js 15 · Django REST · PostgreSQL · AWS · Razorpay
+  </div>
+</div>
+<div class="content"><div class="page-break">
+
+<h1>STREAMVAULT</h1>
+
+<h2>OTT Streaming Platform</h2>
+
+<h3>Complete Technical Documentation</h3>
+
+<hr/>
+
+<strong>Version:</strong> 1.0
+<strong>Date:</strong> June 19, 2026
+<strong>Status:</strong> Production Ready
+
+<strong>Tech Stack:</strong> Next.js 15 | Django REST | PostgreSQL | AWS | Razorpay
+
+<hr/>
+
+<em>Netflix-style OTT Platform — Use Cases, Architecture, Database, APIs & Deployment</em>
+
+</div>
+
+<hr/>
+
+<h1>Table of Contents</h1>
+
+<li value="1">Executive Summary</li>
+<li value="2">Actors & User Roles</li>
+<li value="3">System Architecture</li>
+<li value="4">Use Case Diagrams</li>
+<li value="5">Detailed Use Cases</li>
+<li value="6">Business Rules</li>
+<li value="7">Database Schema</li>
+<li value="8">API Reference</li>
+<li value="9">Project Folder Structure</li>
+<li value="10">AWS Integration</li>
+<li value="11">Razorpay Integration</li>
+<li value="12">Security Requirements</li>
+<li value="13">Deployment Guide</li>
+<li value="14">Non-Functional Requirements</li>
+
+<div class="page-break"></div>
+
+<hr/>
+
+<h1>1. Executive Summary</h1>
+
+<strong>StreamVault</strong> is a production-ready Over-The-Top (OTT) streaming platform similar to Netflix, Prime Video, and JioHotstar. It delivers movies and series with subscription-based monetization, HLS adaptive video streaming, and a modern Netflix-style user interface.
+
+<h2>Primary Goals</h2>
+
+| Goal | Description |
+|------|-------------|
+| User Experience | Netflix-style UI with hero banner, content rows, search, and video player |
+| Streaming | HLS adaptive bitrate (360p–1080p) via AWS CloudFront |
+| Monetization | Three-tier subscriptions (Basic, Premium, Family) via Razorpay |
+| Content Management | Full admin CMS for movies, series, seasons, episodes |
+| Security | JWT auth, RBAC, signed streaming URLs, payment verification |
+| Scalability | REST APIs, PostgreSQL, S3 storage, CDN delivery |
+
+<h2>Deliverables Included</h2>
+
+<li value="1">Complete monorepo folder structure (backend, frontend, mobile)</li>
+<li value="2">PostgreSQL database schema with 15+ tables</li>
+<li value="3">Django models and REST APIs (10 API modules)</li>
+<li value="4">Next.js 15 frontend with Netflix-style UI</li>
+<li value="5">React Native Expo mobile scaffold</li>
+<li value="6">Admin dashboard with analytics</li>
+<li value="7">AWS S3, CloudFront, MediaConvert integration</li>
+<li value="8">Razorpay subscription & payment integration</li>
+<li value="9">Deployment guide for production</li>
+<li value="10">This PDF-ready documentation with use cases</li>
+
+<div class="page-break"></div>
+
+<hr/>
+
+<h1>2. Actors & User Roles</h1>
+
+<h2>2.1 System Actors</h2>
+
+| Actor | Description | System Role |
+|-------|-------------|-------------|
+| Guest User | Unauthenticated website/app visitor | <code>guest</code> |
+| Registered User | Signed-up user without active subscription | <code>registered</code> |
+| Subscriber | User with active paid subscription | <code>subscriber</code> |
+| Admin | Platform administrator / content manager | <code>admin</code> |
+| Razorpay | External payment gateway | External |
+| AWS Services | S3, CloudFront, MediaConvert | External |
+
+<h2>2.2 Role Permissions Matrix</h2>
+
+| Feature | Guest | Registered | Subscriber | Admin |
+|---------|:-----:|:----------:|:----------:|:-----:|
+| Browse catalog | Yes | Yes | Yes | Yes |
+| Watch trailers | Yes | Yes | Yes | Yes |
+| Search content | Yes | Yes | Yes | Yes |
+| Create account | Yes | — | — | — |
+| Manage profile | — | Yes | Yes | Yes |
+| Watchlist / Favorites | — | Yes | Yes | Yes |
+| Watch full content | — | — | Yes | Yes |
+| Rate & review | — | Yes | Yes | Yes |
+| Subscribe / Pay | — | Yes | Yes | — |
+| Upload content | — | — | — | Yes |
+| User management | — | — | — | Yes |
+| Analytics dashboard | — | — | — | Yes |
+
+<div class="page-break"></div>
+
+<hr/>
+
+<h1>3. System Architecture</h1>
+
+<p>``<code></p>
+<p>┌─────────────────────────────────────────────────────────────────┐</p>
+<p>│                     CLIENT APPLICATIONS                          │</p>
+<p>├─────────────────┬─────────────────┬───────────────────────────┤</p>
+<p>│  Web (Next.js)  │ Mobile (Expo)   │    Admin Dashboard          │</p>
+<p>│  Port: 3000     │  iOS / Android  │    /admin                   │</p>
+<p>└────────┬────────┴────────┬────────┴──────────────┬──────────────┘</p>
+<p>│                 │                       │</p>
+<p>└─────────────────┼───────────────────────┘</p>
+<p>│  HTTPS / REST / JWT Bearer Token</p>
+<p>┌────────▼────────┐</p>
+<p>│  Django REST API │</p>
+<p>│  Rate Limiting   │</p>
+<p>│  RBAC Middleware │</p>
+<p>│  Port: 8000      │</p>
+<p>└────────┬────────┘</p>
+<p>┌─────────────────┼─────────────────┐</p>
+<p>│                 │                 │</p>
+<p>┌──────▼──────┐   ┌──────▼──────┐   ┌──────▼──────┐</p>
+<p>│ PostgreSQL  │   │   AWS S3    │   │  Razorpay   │</p>
+<p>│  Database   │   │ CloudFront  │   │  Payments   │</p>
+<p>│             │   │ MediaConvert│   │             │</p>
+<p>└─────────────┘   └─────────────┘   └─────────────┘</p>
+</code>`<code>
+
+<h2>3.1 Tech Stack</h2>
+
+| Layer | Technology |
+|-------|------------|
+| Frontend Web | Next.js 15, TypeScript, Tailwind CSS, Redux Toolkit, React Query |
+| Mobile | React Native Expo |
+| Backend | Django 5, Django REST Framework, SimpleJWT |
+| Database | PostgreSQL 15 |
+| File Storage | AWS S3 |
+| Video CDN | AWS CloudFront (HLS .m3u8) |
+| Video Transcoding | AWS MediaConvert (360p, 480p, 720p, 1080p) |
+| Payments | Razorpay Subscriptions |
+| Cache / Queue | Redis, Celery |
+
+<div class="page-break"></div>
+
+<hr/>
+
+<h1>4. Use Case Diagrams</h1>
+
+<h2>4.1 Authentication Module</h2>
+
+</code>`<code>
+<p>┌─────────────────┐</p>
+<p>│   Guest User    │</p>
+<p>└────────┬────────┘</p>
+<p>│</p>
+<p>┌────────────────────┼────────────────────┐</p>
+<p>│                    │                    │</p>
+<p>UC-001              UC-002              UC-003</p>
+<p>Register           Email Login         Mobile OTP Login</p>
+<p>│                    │                    │</p>
+<p>UC-004              UC-005              UC-006</p>
+<p>Forgot Password    Manage Profile      Refresh JWT</p>
+</code>`<code>
+
+<h2>4.2 Content Consumption Module</h2>
+
+</code>`<code>
+<p>Guest User                          Subscriber</p>
+<p>│                                    │</p>
+<p>├── UC-010 Browse Home               ├── UC-014 Watch Full Video (HLS)</p>
+<p>├── UC-011 Search Content            ├── UC-015 Continue Watching</p>
+<p>├── UC-012 View Details              ├── UC-016 Manage Watchlist</p>
+<p>└── UC-013 Watch Trailer             ├── UC-017 Rate & Review</p>
+<p>├── UC-018 Select Video Quality</p>
+<p>├── UC-019 Enable Subtitles</p>
+<p>└── UC-020 Auto Next Episode</p>
+</code>`<code>
+
+<h2>4.3 Subscription Module</h2>
+
+</code>`<code>
+<p>Registered User ──► UC-030 View Plans</p>
+<p>──► UC-031 Subscribe (Razorpay)</p>
+<p>│</p>
+<p>Razorpay Gateway</p>
+<p>│</p>
+<p>UC-032 Webhook</p>
+<p>│</p>
+<p>Subscriber      ◄─── Role upgraded to 'subscriber'</p>
+<p>│</p>
+<p>├── UC-033 Manage Subscription</p>
+<p>├── UC-034 Payment History</p>
+<p>├── UC-035 Download Invoice</p>
+<p>└── UC-036 Cancel Auto-Renewal</p>
+</code>`<code>
+
+<h2>4.4 Admin Module</h2>
+
+</code>`<code>
+<p>Admin User</p>
+<p>│</p>
+<p>├── UC-040 Dashboard Analytics</p>
+<p>├── UC-041 Upload Movie (→ AWS MediaConvert)</p>
+<p>├── UC-042 Manage Seasons & Episodes</p>
+<p>├── UC-043 Manage Categories & Languages</p>
+<p>├── UC-044 View / Suspend / Activate Users</p>
+<p>└── UC-045 View Subscriptions & Revenue</p>
+</code>`<code>
+
+<div class="page-break"></div>
+
+<hr/>
+
+<h1>5. Detailed Use Cases</h1>
+
+<h2>UC-001: User Registration</h2>
+
+| Attribute | Value |
+|-----------|-------|
+| <strong>Use Case ID</strong> | UC-001 |
+| <strong>Name</strong> | User Registration |
+| <strong>Actor</strong> | Guest User |
+| <strong>Precondition</strong> | User is not logged in |
+| <strong>Postcondition</strong> | Account created with role </code>registered<code>, JWT issued |
+| <strong>API</strong> | </code>POST /api/auth/register/<code> |
+
+<strong>Main Flow:</strong>
+<li value="1">User opens Signup page</li>
+<li value="2">Enters email, password (min 8 chars), full name, optional phone</li>
+<li value="3">System validates input and checks email uniqueness</li>
+<li value="4">System creates User + Profile records</li>
+<li value="5">System sends welcome notification</li>
+<li value="6">System returns JWT access token (15 min) + refresh token (7 days)</li>
+<li value="7">User redirected to Home or Plans page</li>
+
+<strong>Alternate Flows:</strong>
+<ul><li><strong>A1:</strong> Email exists → Error: "Account already exists" (400)</li></ul>
+<ul><li><strong>A2:</strong> Weak password → Validation error (400)</li></ul>
+
+<hr/>
+
+<h2>UC-002: Login with Email</h2>
+
+| Attribute | Value |
+|-----------|-------|
+| <strong>Use Case ID</strong> | UC-002 |
+| <strong>Name</strong> | Email Login |
+| <strong>Actor</strong> | Guest User |
+| <strong>Precondition</strong> | Registered account exists |
+| <strong>Postcondition</strong> | User authenticated with valid JWT |
+| <strong>API</strong> | </code>POST /api/auth/login/<code> |
+
+<strong>Main Flow:</strong>
+<li value="1">User enters email and password</li>
+<li value="2">System validates credentials</li>
+<li value="3">System issues access + refresh tokens</li>
+<li value="4">Frontend stores tokens in localStorage</li>
+<li value="5">User redirected to Home with personalized content</li>
+
+<strong>Alternate Flows:</strong>
+<ul><li><strong>A1:</strong> Invalid credentials → 401 Unauthorized</li></ul>
+<ul><li><strong>A2:</strong> Account suspended → 403 Forbidden</li></ul>
+
+<hr/>
+
+<h2>UC-003: Login with Mobile OTP</h2>
+
+| Attribute | Value |
+|-----------|-------|
+| <strong>Use Case ID</strong> | UC-003 |
+| <strong>Name</strong> | Mobile OTP Login |
+| <strong>Actor</strong> | Guest User |
+| <strong>Precondition</strong> | Valid mobile number |
+| <strong>Postcondition</strong> | User authenticated via OTP |
+| <strong>API</strong> | </code>POST /api/auth/otp/send/<code> → </code>POST /api/auth/otp/verify/<code> |
+
+<strong>Main Flow:</strong>
+<li value="1">User enters 10-digit mobile number</li>
+<li value="2">System generates 6-digit OTP (valid 5 minutes)</li>
+<li value="3">System sends OTP via SMS gateway</li>
+<li value="4">User enters OTP within 5 minutes</li>
+<li value="5">System verifies OTP (max 3 attempts)</li>
+<li value="6">System creates account if new user, issues JWT tokens</li>
+
+<hr/>
+
+<h2>UC-010: Browse Home Page</h2>
+
+| Attribute | Value |
+|-----------|-------|
+| <strong>Use Case ID</strong> | UC-010 |
+| <strong>Name</strong> | Browse Home Page |
+| <strong>Actor</strong> | All Users (Guest, Registered, Subscriber) |
+| <strong>API</strong> | </code>GET /api/movies/home/<code> |
+
+<strong>Main Flow:</strong>
+<li value="1">User opens Home page (</code>/<code>)</li>
+<li value="2">System displays Hero Banner (featured movie)</li>
+<li value="3">System loads content rows:</li>
+<p>- Trending Now (by view count)</p>
+<p>- Latest Releases (by date)</p>
+<p>- Popular Series</p>
+<p>- Categories</p>
+<li value="4">Subscriber additionally sees "Continue Watching" row</li>
+<li value="5">User clicks card → navigates to Movie/Series details</li>
+
+<hr/>
+
+<h2>UC-014: Watch Full Video (HLS Streaming)</h2>
+
+| Attribute | Value |
+|-----------|-------|
+| <strong>Use Case ID</strong> | UC-014 |
+| <strong>Name</strong> | Watch Full Video |
+| <strong>Actor</strong> | Subscriber |
+| <strong>Precondition</strong> | Active subscription, content published |
+| <strong>Postcondition</strong> | Playback recorded in watch history |
+| <strong>API</strong> | </code>GET /api/movies/{slug}/stream/<code> |
+
+<strong>Main Flow:</strong>
+<li value="1">Subscriber clicks "Watch Now" on content details</li>
+<li value="2">System verifies subscription status (role = subscriber)</li>
+<li value="3">System generates signed CloudFront URL (expires 4 hours)</li>
+<li value="4">Frontend loads HLS.js player with </code>.m3u8<code> manifest</li>
+<li value="5">Player auto-selects bitrate: 360p / 480p / 720p / 1080p</li>
+<li value="6">System saves playback position every 30 seconds</li>
+<li value="7">On 90% completion, marks as watched</li>
+
+<strong>Streaming Features Supported:</strong>
+<ul><li>Adaptive bitrate streaming (HLS)</li></ul>
+<ul><li>Resume playback from saved position</li></ul>
+<ul><li>Skip intro (configurable intro markers)</li></ul>
+<ul><li>Auto next episode (series)</li></ul>
+<ul><li>Playback speed control (0.5x – 2x)</li></ul>
+<ul><li>Picture-in-Picture mode</li></ul>
+<ul><li>Fullscreen support</li></ul>
+<ul><li>Multi-language audio & subtitle tracks</li></ul>
+
+<strong>Alternate Flows:</strong>
+<ul><li><strong>A1:</strong> No subscription → Redirect to </code>/plans<code></li></ul>
+<ul><li><strong>A2:</strong> Expired subscription → Show renewal prompt</li></ul>
+<ul><li><strong>A3:</strong> Resume → Load saved position from watch history</li></ul>
+
+<hr/>
+
+<h2>UC-031: Subscribe to Plan</h2>
+
+| Attribute | Value |
+|-----------|-------|
+| <strong>Use Case ID</strong> | UC-031 |
+| <strong>Name</strong> | Subscribe to Plan |
+| <strong>Actor</strong> | Registered User |
+| <strong>Precondition</strong> | User logged in, no active subscription |
+| <strong>Postcondition</strong> | Subscription active, role = subscriber |
+| <strong>API</strong> | </code>POST /api/subscriptions/create/<code> → Razorpay → </code>POST /api/subscriptions/verify/<code> |
+
+<h3>Subscription Plans</h3>
+
+| Plan | Price (INR/month) | Screens | Max Quality | Key Features |
+|------|-------------------|---------|-------------|--------------|
+| <strong>Basic</strong> | ₹149 | 1 | 720p | Mobile & Web streaming |
+| <strong>Premium</strong> | ₹299 | 2 | 1080p | All devices, HDR support |
+| <strong>Family</strong> | ₹499 | 4 | 1080p | 4 profiles, parental controls |
+
+<strong>Main Flow:</strong>
+<li value="1">User views Plans page (</code>/plans<code>)</li>
+<li value="2">User selects plan (Basic / Premium / Family)</li>
+<p>3.1. Backend creates Razorpay order</p>
+<li value="4">Razorpay checkout modal opens in browser</li>
+<li value="5">User completes UPI / Card / Netbanking payment</li>
+<li value="6">Razorpay sends webhook to backend</li>
+<li value="7">Backend verifies payment signature (HMAC SHA256)</li>
+<li value="8">Backend activates subscription (30-day expiry)</li>
+<li value="9">User role updated from </code>registered<code> → </code>subscriber<code></li>
+<li value="10">User redirected to Payment Success page</li>
+
+<strong>Alternate Flows:</strong>
+<ul><li><strong>A1:</strong> Payment failed → Payment Failed page with retry</li></ul>
+<ul><li><strong>A2:</strong> Invalid webhook signature → Logged, manual reconciliation</li></ul>
+
+<hr/>
+
+<h2>UC-040: Admin Dashboard Analytics</h2>
+
+| Attribute | Value |
+|-----------|-------|
+| <strong>Use Case ID</strong> | UC-040 |
+| <strong>Name</strong> | View Dashboard Analytics |
+| <strong>Actor</strong> | Admin |
+| <strong>API</strong> | </code>GET /api/admin/dashboard/<code> |
+
+<strong>Metrics Displayed:</strong>
+
+| Metric | Description |
+|--------|-------------|
+| Total Users | All registered accounts |
+| Active Subscriptions | Currently active paid subs |
+| Total Revenue | All-time successful payments (INR) |
+| Monthly Revenue | Current month payments |
+| New Signups Today | Users registered today |
+| Most Watched | Top 10 content by view count |
+| Daily Signups Chart | 7-day signup trend |
+| Total Movies / Series | Content catalog size |
+
+<hr/>
+
+<h2>UC-041: Upload Movie (Admin)</h2>
+
+| Attribute | Value |
+|-----------|-------|
+| <strong>Use Case ID</strong> | UC-041 |
+| <strong>Name</strong> | Upload Movie |
+| <strong>Actor</strong> | Admin |
+| <strong>API</strong> | </code>POST /api/admin/content/upload/<code> |
+
+<strong>Main Flow:</strong>
+<li value="1">Admin opens Content Management panel</li>
+<li value="2">Fills metadata: title, description, category, languages, cast, release year</li>
+<li value="3">Uploads poster and thumbnail → AWS S3 (</code>posters/<code>, </code>thumbnails/<code>)</li>
+<li value="4">Uploads source video → AWS S3 (</code>videos/{id}/source.mp4<code>)</li>
+<li value="5">System triggers AWS MediaConvert job</li>
+<li value="6">MediaConvert outputs HLS renditions: 360p, 480p, 720p, 1080p</li>
+<li value="7">Master </code>.m3u8<code> manifest URL saved to database</li>
+<li value="8">Admin sets status to </code>published<code></li>
+<li value="9">Content appears on Home page</li>
+
+<div class="page-break"></div>
+
+<hr/>
+
+<h1>6. Business Rules</h1>
+
+| Rule ID | Rule Description |
+|---------|-----------------|
+| BR-001 | Only users with role </code>subscriber<code> can access full video streams |
+| BR-002 | Signed CloudFront URLs expire after 4 hours |
+| BR-003 | JWT access token expires in 15 minutes |
+| BR-004 | JWT refresh token expires in 7 days |
+| BR-005 | OTP valid for 5 minutes; maximum 3 verification attempts |
+| BR-006 | Subscription auto-renews unless cancelled 24 hours before expiry |
+| BR-007 | Suspended users (</code>is_active=false<code>) cannot login |
+| BR-008 | Reviews require user to have watched at least 10% of content |
+| BR-009 | API rate limit: 100 req/min (anonymous), 500 req/min (authenticated) |
+| BR-010 | All Razorpay webhooks must pass HMAC signature verification |
+| BR-011 | Only one active subscription per user at a time |
+| BR-012 | Content must be in </code>published<code> status to appear in catalog |
+
+<div class="page-break"></div>
+
+<hr/>
+
+<h1>7. Database Schema</h1>
+
+<h2>7.1 Entity Relationship Overview</h2>
+
+</code>`<code>
+<p>users ──┬── profiles (1:1)</p>
+<p>├── subscriptions ── payments</p>
+<p>├── watchlists</p>
+<p>├── watch_history</p>
+<p>├── reviews</p>
+<p>└── notifications</p>
+
+<p>movies ──┬── categories (M2M)</p>
+<p>└── languages (M2M)</p>
+
+<p>series ──┬── seasons ── episodes</p>
+<p>├── categories (M2M)</p>
+<p>└── languages (M2M)</p>
+
+<p>subscription_plans ── subscriptions</p>
+</code>`<code>
+
+<h2>7.2 Core Tables</h2>
+
+<h3>users</h3>
+| Column | Type | Notes |
+|--------|------|-------|
+| id | UUID | Primary Key |
+| email | VARCHAR(255) | Unique, NOT NULL |
+| phone | VARCHAR(15) | Unique, nullable |
+| password | VARCHAR(255) | Hashed |
+| role | VARCHAR(20) | guest / registered / subscriber / admin |
+| is_active | BOOLEAN | Default TRUE |
+| created_at | TIMESTAMP | Auto |
+
+<h3>movies</h3>
+| Column | Type | Notes |
+|--------|------|-------|
+| id | UUID | Primary Key |
+| title | VARCHAR(255) | NOT NULL |
+| slug | VARCHAR(255) | Unique, URL-friendly |
+| description | TEXT | |
+| release_year | INTEGER | |
+| duration_minutes | INTEGER | |
+| poster_url | VARCHAR(500) | S3 URL |
+| hls_manifest_url | VARCHAR(500) | CloudFront HLS URL |
+| intro_start/end_seconds | INTEGER | Skip intro markers |
+| rating_avg | DECIMAL(3,2) | Computed from reviews |
+| view_count | BIGINT | Default 0 |
+| status | VARCHAR(20) | draft / processing / published / archived |
+
+<h3>subscription_plans</h3>
+| Column | Type | Notes |
+|--------|------|-------|
+| id | UUID | Primary Key |
+| name | VARCHAR(50) | Basic / Premium / Family |
+| slug | VARCHAR(50) | Unique |
+| price_inr | DECIMAL(10,2) | Monthly price |
+| max_screens | INTEGER | Concurrent streams |
+| max_quality | VARCHAR(10) | 720p / 1080p |
+| razorpay_plan_id | VARCHAR(100) | Razorpay mapping |
+| features | JSONB | Feature list |
+
+<h3>subscriptions</h3>
+| Column | Type | Notes |
+|--------|------|-------|
+| id | UUID | Primary Key |
+| user_id | UUID | FK → users |
+| plan_id | UUID | FK → subscription_plans |
+| status | VARCHAR(20) | active / cancelled / expired |
+| started_at | TIMESTAMP | |
+| expires_at | TIMESTAMP | |
+| auto_renew | BOOLEAN | Default TRUE |
+
+<h3>watch_history</h3>
+| Column | Type | Notes |
+|--------|------|-------|
+| id | UUID | Primary Key |
+| user_id | UUID | FK → users |
+| content_type | VARCHAR(10) | movie / episode |
+| content_id | UUID | |
+| progress_seconds | INTEGER | Resume position |
+| completed | BOOLEAN | Watched 90%+ |
+
+<h3>payments</h3>
+| Column | Type | Notes |
+|--------|------|-------|
+| id | UUID | Primary Key |
+| user_id | UUID | FK → users |
+| razorpay_payment_id | VARCHAR(100) | Unique |
+| amount_inr | DECIMAL(10,2) | |
+| status | VARCHAR(20) | pending / success / failed |
+| invoice_url | VARCHAR(500) | |
+
+<div class="page-break"></div>
+
+<hr/>
+
+<h1>8. API Reference</h1>
+
+<strong>Base URL:</strong> </code>http://localhost:8000/api<code> (dev) | </code>https://api.streamvault.com/api<code> (prod)
+<strong>Authentication:</strong> </code>Authorization: Bearer <access_token><code>
+
+<h2>8.1 Authentication APIs</h2>
+
+| Method | Endpoint | Auth | Description |
+|--------|----------|------|-------------|
+| POST | </code>/auth/register/<code> | Public | Register new user |
+| POST | </code>/auth/login/<code> | Public | Email/password login |
+| POST | </code>/auth/otp/send/<code> | Public | Send OTP to mobile |
+| POST | </code>/auth/otp/verify/<code> | Public | Verify OTP & login |
+| POST | </code>/auth/password/reset/<code> | Public | Request password reset |
+| POST | </code>/auth/token/refresh/<code> | Refresh Token | Refresh access token |
+
+<strong>Register Request:</strong>
+</code>`<code>json
+<p>{</p>
+<p>"email": "user@example.com",</p>
+<p>"password": "securepass123",</p>
+<p>"full_name": "John Doe",</p>
+<p>"phone": "+919876543210"</p>
+<p>}</p>
+</code>`<code>
+
+<strong>Register Response:</strong>
+</code>`<code>json
+<p>{</p>
+<p>"user": { "id": "uuid", "email": "user@example.com", "role": "registered" },</p>
+<p>"tokens": { "access": "eyJ...", "refresh": "eyJ..." }</p>
+<p>}</p>
+</code>`<code>
+
+<h2>8.2 Content APIs</h2>
+
+| Method | Endpoint | Auth | Description |
+|--------|----------|------|-------------|
+| GET | </code>/movies/home/<code> | Optional | Home page sections |
+| GET | </code>/movies/<code> | Optional | List all movies |
+| GET | </code>/movies/search/?q=query<code> | Optional | Search movies & series |
+| GET | </code>/movies/{slug}/<code> | Optional | Movie details |
+| GET | </code>/movies/{slug}/stream/<code> | Subscriber | Signed HLS stream URL |
+| GET | </code>/series/<code> | Optional | List all series |
+| GET | </code>/series/{slug}/<code> | Optional | Series with seasons/episodes |
+| GET | </code>/episodes/{id}/stream/<code> | Subscriber | Episode stream URL |
+
+<h2>8.3 User Feature APIs</h2>
+
+| Method | Endpoint | Auth | Description |
+|--------|----------|------|-------------|
+| GET/PATCH | </code>/users/profile/<code> | JWT | Profile management |
+| GET/POST | </code>/watchlist/<code> | JWT | Watchlist CRUD |
+| DELETE | </code>/watchlist/{type}/{id}/<code> | JWT | Remove from watchlist |
+| GET/POST | </code>/history/<code> | JWT | Watch history & progress |
+| GET | </code>/history/continue/<code> | JWT | Continue watching list |
+| GET/POST | </code>/reviews/<code> | JWT | Ratings & reviews |
+
+<h2>8.4 Subscription & Payment APIs</h2>
+
+| Method | Endpoint | Auth | Description |
+|--------|----------|------|-------------|
+| GET | </code>/subscriptions/plans/<code> | Public | List subscription plans |
+| GET/PATCH | </code>/subscriptions/me/<code> | JWT | Current subscription |
+| POST | </code>/subscriptions/create/<code> | JWT | Create Razorpay order |
+| POST | </code>/subscriptions/verify/<code> | JWT | Verify payment signature |
+| GET | </code>/payments/history/<code> | JWT | Payment history |
+| POST | </code>/payments/webhook/<code> | Razorpay Sig | Webhook handler |
+
+<h2>8.5 Admin APIs</h2>
+
+| Method | Endpoint | Auth | Description |
+|--------|----------|------|-------------|
+| GET | </code>/admin/dashboard/<code> | Admin | Analytics dashboard |
+| GET | </code>/admin/users/<code> | Admin | List all users |
+| PATCH | </code>/admin/users/{id}/<code> | Admin | Suspend/activate user |
+| POST | </code>/admin/content/upload/<code> | Admin | Upload new content |
+
+<h2>8.6 Error Codes</h2>
+
+| HTTP Code | Meaning |
+|-----------|---------|
+| 400 | Bad request / validation error |
+| 401 | Unauthorized / invalid or expired token |
+| 403 | Forbidden / subscription required |
+| 404 | Resource not found |
+| 429 | Rate limit exceeded |
+| 500 | Internal server error |
+
+<div class="page-break"></div>
+
+<hr/>
+
+<h1>9. Project Folder Structure</h1>
+
+</code>`<code>
+<p>ott-platform/</p>
+<p>├── README.md</p>
+<p>├── docs/</p>
+<p>│   ├── USE_CASES.md</p>
+<p>│   ├── DATABASE_SCHEMA.md</p>
+<p>│   ├── API_REFERENCE.md</p>
+<p>│   ├── DEPLOYMENT.md</p>
+<p>│   └── STREAMVAULT_COMPLETE_DOCUMENTATION.md  ← This document</p>
+<p>│</p>
+<p>├── backend/                          # Django REST API</p>
+<p>│   ├── manage.py</p>
+<p>│   ├── requirements.txt</p>
+<p>│   ├── .env.example</p>
+<p>│   ├── config/</p>
+<p>│   │   ├── settings.py</p>
+<p>│   │   ├── urls.py</p>
+<p>│   │   └── wsgi.py</p>
+<p>│   └── apps/</p>
+<p>│       ├── accounts/                 # Auth, Profile, OTP, Notifications</p>
+<p>│       │   ├── models.py</p>
+<p>│       │   ├── views.py</p>
+<p>│       │   ├── serializers.py</p>
+<p>│       │   ├── permissions.py</p>
+<p>│       │   └── urls.py</p>
+<p>│       ├── content/                  # Movies, Series, Seasons, Episodes</p>
+<p>│       │   ├── models.py</p>
+<p>│       │   ├── views.py</p>
+<p>│       │   └── serializers.py</p>
+<p>│       ├── streaming/                # Watchlist, History, Reviews</p>
+<p>│       │   ├── models.py</p>
+<p>│       │   ├── services.py           # CloudFront signed URLs</p>
+<p>│       │   └── views.py</p>
+<p>│       ├── subscriptions/            # Plans, Payments, Razorpay</p>
+<p>│       │   ├── models.py</p>
+<p>│       │   ├── services.py</p>
+<p>│       │   ├── aws_utils.py          # S3 + MediaConvert</p>
+<p>│       │   └── views.py</p>
+<p>│       └── admin_panel/              # Dashboard, CMS, User mgmt</p>
+<p>│           ├── views.py</p>
+<p>│           └── urls.py</p>
+<p>│</p>
+<p>├── frontend/                         # Next.js 15 Web App</p>
+<p>│   ├── app/</p>
+<p>│   │   ├── page.tsx                  # Home</p>
+<p>│   │   ├── login/page.tsx</p>
+<p>│   │   ├── signup/page.tsx</p>
+<p>│   │   ├── profile/page.tsx</p>
+<p>│   │   ├── search/page.tsx</p>
+<p>│   │   ├── plans/page.tsx</p>
+<p>│   │   ├── movie/[slug]/page.tsx</p>
+<p>│   │   ├── series/[slug]/page.tsx</p>
+<p>│   │   ├── watch/movie/[slug]/page.tsx</p>
+<p>│   │   ├── payment/success/page.tsx</p>
+<p>│   │   ├── payment/failed/page.tsx</p>
+<p>│   │   └── admin/page.tsx</p>
+<p>│   ├── components/</p>
+<p>│   │   ├── Navbar.tsx</p>
+<p>│   │   ├── HeroBanner.tsx</p>
+<p>│   │   ├── ContentRow.tsx</p>
+<p>│   │   ├── VideoPlayer.tsx           # HLS.js player</p>
+<p>│   │   └── Providers.tsx</p>
+<p>│   ├── store/                        # Redux Toolkit</p>
+<p>│   └── lib/api.ts                    # Axios + JWT interceptors</p>
+<p>│</p>
+<p>└── mobile/                           # React Native Expo</p>
+<p>├── App.tsx</p>
+<p>├── app.json</p>
+<p>└── lib/api.ts</p>
+</code>`<code>
+
+<div class="page-break"></div>
+
+<hr/>
+
+<h1>10. AWS Integration</h1>
+
+<h2>10.1 S3 Bucket Structure</h2>
+
+</code>`<code>
+<p>streamvault-media/</p>
+<p>├── posters/          # Movie/series poster images</p>
+<p>├── thumbnails/       # Episode thumbnails</p>
+<p>├── trailers/         # Trailer MP4 files</p>
+<p>└── videos/</p>
+<p>└── {content-id}/</p>
+<p>├── source.mp4           # Original upload</p>
+<p>└── hls/</p>
+<p>├── master.m3u8      # Adaptive manifest</p>
+<p>├── 360p/playlist.m3u8</p>
+<p>├── 480p/playlist.m3u8</p>
+<p>├── 720p/playlist.m3u8</p>
+<p>└── 1080p/playlist.m3u8</p>
+</code>`<code>
+
+<h2>10.2 CloudFront Configuration</h2>
+
+| Setting | Value |
+|---------|-------|
+| Origin | S3 bucket (OAC enabled) |
+| Signed URLs | Enabled (RSA key pair) |
+| URL Expiry | 4 hours |
+| CORS | Enabled for HLS playback |
+| Cache Behavior | </code>.m3u8<code> → no cache; </code>.ts<code> → 24h cache |
+
+<h2>10.3 MediaConvert Job</h2>
+
+<p>Transcodes uploaded source video to 4 HLS renditions:</p>
+
+| Quality | Resolution | Bitrate |
+|---------|------------|---------|
+| 360p | 640×360 | ~800 Kbps |
+| 480p | 854×480 | ~1.2 Mbps |
+| 720p | 1280×720 | ~2.5 Mbps |
+| 1080p | 1920×1080 | ~5 Mbps |
+
+<div class="page-break"></div>
+
+<hr/>
+
+<h1>11. Razorpay Integration</h1>
+
+<h2>11.1 Payment Flow</h2>
+
+</code>`<code>
+<p>User selects plan</p>
+<p>│</p>
+<p>▼</p>
+<p>Backend creates Razorpay Order (POST /subscriptions/create/)</p>
+<p>│</p>
+<p>▼</p>
+<p>Razorpay Checkout Modal opens in browser</p>
+<p>│</p>
+<p>▼</p>
+<p>User pays via UPI / Card / Netbanking</p>
+<p>│</p>
+<p>├── Success ──► Frontend calls /subscriptions/verify/</p>
+<p>│                      │</p>
+<p>│                      ▼</p>
+<p>│               Signature verified</p>
+<p>│                      │</p>
+<p>│                      ▼</p>
+<p>│               Subscription activated</p>
+<p>│               Role → subscriber</p>
+<p>│</p>
+<p>└── Failure ──► /payment/failed page</p>
+</code>`<code>
+
+<h2>11.2 Webhook Events</h2>
+
+| Event | Action |
+|-------|--------|
+| </code>payment.captured<code> | Mark payment success, activate subscription |
+| </code>subscription.charged<code> | Extend subscription expiry by 30 days |
+| </code>subscription.cancelled<code> | Set auto_renew = false |
+
+<h2>11.3 Security</h2>
+
+<ul><li>All webhooks verified using HMAC SHA256 signature</li></ul>
+<ul><li>Payment signature verified on frontend callback</li></ul>
+<ul><li>Razorpay secret keys stored in environment variables only</li></ul>
+
+<div class="page-break"></div>
+
+<hr/>
+
+<h1>12. Security Requirements</h1>
+
+| Category | Implementation |
+|----------|---------------|
+| Authentication | JWT (access 15min + refresh 7 days) with token rotation |
+| Authorization | Role-based access control (RBAC) on all protected endpoints |
+| Streaming | CloudFront signed URLs with 4-hour expiry |
+| Payments | Razorpay HMAC signature verification on webhooks |
+| API Protection | Rate limiting (100/min anon, 500/min auth) |
+| Transport | HTTPS enforced on all production endpoints |
+| Passwords | Django validators (min 8 chars, complexity rules) |
+| CORS | Restricted to production frontend domains only |
+| Storage | S3 bucket private; access only via CloudFront OAC |
+| Admin | is_staff + role=admin required for admin endpoints |
+
+<div class="page-break"></div>
+
+<hr/>
+
+<h1>13. Deployment Guide</h1>
+
+<h2>13.1 Prerequisites</h2>
+
+<ul><li>Python 3.11+, Node.js 20+, PostgreSQL 15+, Redis</li></ul>
+<ul><li>AWS Account (S3, CloudFront, MediaConvert)</li></ul>
+<ul><li>Razorpay Account (Live keys for production)</li></ul>
+<ul><li>Domain with SSL certificate</li></ul>
+
+<h2>13.2 Quick Start (Development)</h2>
+
+<strong>Backend:</strong>
+</code>`<code>bash
+<p>cd ott-platform/backend</p>
+<p>python -m venv venv</p>
+<p>venv\Scripts\activate</p>
+<p>pip install -r requirements.txt</p>
+<p>copy .env.example .env</p>
+<p>python manage.py migrate</p>
+<p>python manage.py seed_plans</p>
+<p>python manage.py createsuperuser</p>
+<p>python manage.py runserver</p>
+</code>`<code>
+
+<strong>Frontend:</strong>
+</code>`<code>bash
+<p>cd ott-platform/frontend</p>
+<p>npm install</p>
+<p>copy .env.example .env.local</p>
+<p>npm run dev</p>
+</code>`<code>
+
+<strong>Access:</strong>
+<ul><li>Frontend: http://localhost:3000</li></ul>
+<ul><li>Backend API: http://localhost:8000/api</li></ul>
+<ul><li>API Docs: http://localhost:8000/api/docs/</li></ul>
+
+<h2>13.3 Production Deployment</h2>
+
+| Component | head | Platform | Command |
+|-----------|----------|---------|
+| Backend API | AWS EC2 / Railway | </code>gunicorn config.wsgi:application --workers 4<code> |
+| Frontend | Vercel | </code>npm run build && vercel deploy<code> |
+| Database | AWS RDS PostgreSQL | Managed instance |
+| Media Storage | AWS S3 + CloudFront | CDN for HLS delivery |
+| Mobile | Expo EAS | </code>eas build --platform all<code> |
+
+<h2>13.4 Production Checklist</h2>
+
+<ul><li>[ ] DEBUG=False in Django settings</li></ul>
+<ul><li>[ ] Strong SECRET_KEY (50+ characters)</li></ul>
+<ul><li>[ ] HTTPS on all endpoints</li></ul>
+<ul><li>[ ] CloudFront signed URLs enabled</li></ul>
+<ul><li>[ ] CORS restricted to production domain</li></ul>
+<ul><li>[ ] Razorpay live keys configured</li></ul>
+<ul><li>[ ] Webhook URL registered in Razorpay dashboard</li></ul>
+<ul><li>[ ] Database daily backups enabled</li></ul>
+<ul><li>[ ] S3 bucket set to private (CloudFront OAC)</li></ul>
+<ul><li>[ ] Rate limiting enabled</li></ul>
+<ul><li>[ ] Error monitoring (Sentry) configured</li></ul>
+
+<div class="page-break"></div>
+
+<hr/>
+
+<h1>14. Non-Functional Requirements</h1>
+
+| Category | Requirement | Target |
+|----------|-------------|--------|
+| Performance | Home page load time | < 2 seconds |
+| Performance | Video start time (TTFF) | < 3 seconds |
+| Scalability | Concurrent streams | 10,000+ via CloudFront |
+| Availability | Uptime SLA | 99.9% |
+| Security | All data in transit | HTTPS/TLS 1.2+ |
+| Compatibility | Browsers | Chrome, Firefox, Safari, Edge (latest 2 versions) |
+| Compatibility | Mobile | iOS 14+, Android 10+ |
+| Responsive | Desktop | 1920px, 1440px, 1280px |
+| Responsive | Tablet | 768px, 1024px |
+| Responsive | Mobile | 375px, 414px |
+| Accessibility | Video player | Keyboard controls, captions support |
+| Localization | Languages | Multi-language UI + subtitle support |
+
+<hr/>
+
+<h1>Appendix A: Frontend Pages</h1>
+
+| Page | Route | Description |
+|------|-------|-------------|
+| Home | </code>/<code> | Hero banner + content rows |
+| Login | </code>/login<code> | Email/password sign in |
+| Signup | </code>/signup<code> | New account registration |
+| Profile | </code>/profile<code> | User profile management |
+| Search | </code>/search<code> | Search movies & series |
+| Movie Details | </code>/movie/[slug]<code> | Movie info, trailer, watch |
+| Series Details | </code>/series/[slug]<code> | Seasons & episodes list |
+| Watch Movie | </code>/watch/movie/[slug]<code> | HLS video player |
+| Watchlist | </code>/watchlist<code> | User's saved content |
+| Plans | </code>/plans<code> | Subscription plan selection |
+| Payment Success | </code>/payment/success<code> | Post-payment confirmation |
+| Payment Failed | </code>/payment/failed<code> | Payment failure with retry |
+| Admin Dashboard | </code>/admin` | Analytics & management |
+
+<hr/>
+
+<h1>Appendix B: Document Information</h1>
+
+| Field | Value |
+|-------|-------|
+| Document Title | StreamVault OTT Platform — Complete Documentation |
+| Version | 1.0 |
+| Date | June 19, 2026 |
+| Author | StreamVault Development Team |
+| Classification | Internal / Stakeholder Review |
+| Total Use Cases | 20+ detailed use cases |
+| Total API Endpoints | 30+ REST endpoints |
+| Database Tables | 15 tables |
+
+<hr/>
+
+<em>End of Document — StreamVault OTT Platform Complete Documentation v1.0</em>
+</div>
+</body>
+</html>

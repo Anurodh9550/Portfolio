@@ -1,182 +1,119 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowUpRight, Github, Folder, Calendar } from "lucide-react";
-import { projects } from "@/lib/data";
-import SectionHeading from "./section-heading";
+import { useMemo, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { projects, type ProjectCategory } from "@/lib/data";
+import { CursorHoverCard } from "./cursor-hover-card";
+import { SectionHeading } from "./reveal";
 import { cn } from "@/lib/utils";
-import Scroll3DCard from "./scroll-3d-card";
+import { ProjectLogo, TechLogo } from "./tech-logo";
 
-const item = {
-  hidden: { opacity: 0, y: 30 },
-  show: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      delay: i * 0.08,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  }),
-};
-
-const gradientPalette = [
-  "from-teal-400/30 via-cyan-400/20 to-violet-500/30",
-  "from-violet-500/30 via-purple-400/20 to-fuchsia-500/30",
-  "from-orange-400/30 via-amber-400/20 to-rose-500/30",
-  "from-emerald-400/30 via-teal-400/20 to-cyan-500/30",
-  "from-sky-400/30 via-blue-400/20 to-indigo-500/30",
-  "from-rose-400/30 via-pink-400/20 to-fuchsia-500/30",
-  "from-amber-400/30 via-orange-400/20 to-red-500/30",
-  "from-cyan-400/30 via-blue-400/20 to-violet-500/30",
-];
+const filters: ProjectCategory[] = ["All", "Marketplace", "IoT", "Business", "AI"];
 
 export default function Projects() {
-  return (
-    <section id="projects" className="relative py-24 sm:py-32">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Projects"
-          title="Things I've built"
-          subtitle="A selection of products, tools, and experiments I've shipped."
-        />
+  const [filter, setFilter] = useState<ProjectCategory>("All");
+  const visible = useMemo(
+    () => (filter === "All" ? projects : projects.filter((project) => project.category === filter)),
+    [filter]
+  );
 
-        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 auto-rows-fr">
-          {projects.map((project, i) => (
-            <motion.div
-              key={project.title}
-              custom={i}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.15 }}
-              variants={item}
-              className={cn(
-                project.featured && "sm:col-span-2 lg:col-span-2"
-              )}
-            >
-            <Scroll3DCard
-              index={i}
-              tiltIntensity={10}
-              scrollIntensity={12}
-              className={cn(
-                "group glass rounded-3xl overflow-hidden h-full"
-              )}
-              innerClassName="flex flex-col h-full"
-            >
-              <div
+  return (
+    <section id="projects" className="px-4 py-24 sm:px-6">
+      <div className="mx-auto max-w-6xl">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeading
+            eyebrow="Selected work"
+            title="Projects with a problem, a build and a result."
+            subtitle="Case studies from marketplaces, IoT, EV operations and AI workflows."
+          />
+          <div className="mb-10 flex flex-wrap gap-2">
+            {filters.map((item) => (
+              <button
+                key={item}
+                type="button"
+                onClick={() => setFilter(item)}
                 className={cn(
-                  "relative overflow-hidden flex items-center justify-center p-8",
-                  project.featured ? "h-44 md:h-52" : "h-36",
-                  "bg-gradient-to-br",
-                  gradientPalette[i % gradientPalette.length]
+                  "rounded-full border px-3 py-1.5 text-xs",
+                  filter === item ? "border-[#3EC8FF] bg-[#3EC8FF] text-white" : "border-white/10 text-slate-300"
                 )}
               >
-                <div className="absolute inset-0 grid-bg opacity-40" />
-
-                <motion.div
-                  animate={{
-                    y: [0, -8, 0],
-                    rotate: [0, 3, -3, 0],
-                  }}
-                  transition={{
-                    duration: 6,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: i * 0.4,
-                  }}
-                  className="relative z-10 inline-flex p-4 rounded-2xl glass-strong shadow-xl"
-                >
-                  <Folder className="w-10 h-10 text-foreground" strokeWidth={1.5} />
-                </motion.div>
-
-                {project.category && (
-                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-background/70 backdrop-blur-md text-xs font-medium border border-border/50">
-                    {project.category}
-                  </span>
-                )}
-                {project.featured && (
-                  <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-foreground text-background text-xs font-bold">
-                    Featured
-                  </span>
-                )}
-              </div>
-
-              <div className="p-6 flex flex-col flex-1">
-                <div className="flex items-start justify-between gap-2 mb-2">
-                  <h3 className="font-display font-bold text-lg md:text-xl leading-tight">
-                    {project.title}
-                  </h3>
-                  <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:rotate-45 transition-all flex-shrink-0 mt-1" />
-                </div>
-
-                {project.period && (
-                  <div className="inline-flex items-center gap-1 text-xs text-muted-foreground mb-3">
-                    <Calendar className="w-3 h-3" />
-                    {project.period}
+                {item}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="grid gap-5">
+          {visible.map((project) => (
+            <CursorHoverCard
+              key={project.title}
+              title={project.title}
+              description={project.summary}
+              details={[
+                { label: "Problem", text: project.problem },
+                { label: "Solution", text: project.solution },
+              ]}
+              className="grid overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#0c1526] lg:grid-cols-[0.9fr_1.1fr]"
+            >
+              <div className="relative min-h-[240px] bg-[#050910] p-6">
+                <div className="absolute inset-6 rounded-2xl border border-white/10 bg-gradient-to-br from-[#3EC8FF]/20 via-[#050910] to-[#2B6CFF]/20 p-4">
+                  <div className="mb-4 flex gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-white/30" />
+                    <span className="h-2 w-2 rounded-full bg-white/20" />
+                    <span className="h-2 w-2 rounded-full bg-white/10" />
                   </div>
-                )}
-
-                <p className="text-sm text-muted-foreground leading-relaxed mb-4 flex-1">
-                  {project.description}
-                </p>
-
-                <div className="flex flex-wrap gap-1.5 mb-4">
+                  <ProjectLogo title={project.title} />
+                  <p className="mt-4 font-display text-2xl text-white">{project.title}</p>
+                  <p className="mt-2 max-w-xs text-sm text-slate-300">{project.summary}</p>
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <span key={tag} className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-2 py-1.5 text-[11px] text-slate-200">
+                        <TechLogo name={tag} size={14} />
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div className="p-6 sm:p-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-200">{project.category}</p>
+                <h3 className="mt-2 font-display text-2xl text-white">{project.title}</h3>
+                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <p className="text-xs uppercase tracking-wider text-slate-500">Problem</p>
+                    <p className="mt-1 text-sm leading-6 text-slate-300">{project.problem}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs uppercase tracking-wider text-slate-500">Solution</p>
+                    <p className="mt-1 text-sm leading-6 text-slate-300">{project.solution}</p>
+                  </div>
+                </div>
+                <ul className="mt-4 space-y-1 text-sm text-slate-300">
+                  {project.results.map((result) => (
+                    <li key={result}>• {result}</li>
+                  ))}
+                </ul>
+                <div className="mt-4 flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2 py-0.5 text-xs rounded-md bg-primary/10 text-primary border border-primary/20"
-                    >
+                    <span key={tag} className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-2.5 py-1 text-[11px] text-slate-200">
+                      <TechLogo name={tag} size={13} />
                       {tag}
                     </span>
                   ))}
                 </div>
-
-                <div className="flex items-center gap-2 pt-3 border-t border-border/40">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    <Github className="w-3.5 h-3.5" />
-                    Code
-                  </a>
-                  {project.href && project.href !== "#" && (
-                    <a
-                      href={project.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="ml-auto inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:opacity-80 transition-opacity"
-                    >
-                      Live
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                <div className="mt-6 flex flex-wrap gap-3 text-sm">
+                  {project.href && (
+                    <a href={project.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-cyan-200 hover:text-white">
+                      Live Demo <ArrowUpRight className="h-4 w-4" />
                     </a>
                   )}
+                  <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-slate-300 hover:text-white">
+                    GitHub <ArrowUpRight className="h-4 w-4" />
+                  </a>
                 </div>
               </div>
-            </Scroll3DCard>
-            </motion.div>
+            </CursorHoverCard>
           ))}
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mt-12 text-center"
-        >
-          <a
-            href="https://github.com/Anurodh9550"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full glass hover:bg-primary/10 transition-colors font-medium"
-          >
-            <Github className="w-4 h-4" />
-            See all 20+ repositories on GitHub
-            <ArrowUpRight className="w-4 h-4" />
-          </a>
-        </motion.div>
       </div>
     </section>
   );

@@ -121,7 +121,7 @@ function TerminalCard() {
       animate={{ opacity: 0.7, y: 0 }}
       transition={{ duration: 1.2, delay: 0.4 }}
       whileHover={{ scale: 1.02 }}
-      className="absolute top-[22%] left-[5%] hidden xl:block w-[300px] rounded-2xl border border-border/70 bg-card/40 backdrop-blur-xl font-mono text-[11px] shadow-2xl"
+      className="absolute top-[22%] left-[5%] hidden xl:block w-[300px] rounded-2xl border border-border/70 bg-card/40-xl font-mono text-[11px] shadow-2xl"
       style={{
         boxShadow:
           "0 30px 80px -20px rgba(20,184,166,0.25), 0 0 40px -10px rgba(139,92,246,0.15)",
